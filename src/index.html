@@ -50,12 +50,16 @@
   </script>
 
   <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 </head>
 <body>
-  <app-root></app-root>
+  <!-- Static fallback for crawlers that don't run JS; Angular replaces it on bootstrap. -->
+  <app-root>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Alloué Yapi Anselme, Ingénieur Logiciel à Abidjan</h1>
+  </app-root>
 </body>
 </html>
