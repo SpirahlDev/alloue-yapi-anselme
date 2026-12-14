@@ -2,19 +2,22 @@
   display: inline;
   padding: 0;
   border: 0;
-  background: none;
+  background-color: transparent;
+  /* Surlignage de la base du mot : un aplat lime derrière un texte ink, jamais du texte lime sur fond clair */
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.38em;
   font: inherit;
-  color: var(--link);
+  color: var(--ink);
   text-align: inherit;
-  text-decoration: underline dotted;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
   cursor: pointer;
+  transition: background-size 0.2s ease-out;
 }
 
 .popover-trigger:hover,
 .popover-trigger[aria-expanded='true'] {
-  text-decoration-style: solid;
+  background-size: 100% 100%;
 }
 
 .popover-panel {
