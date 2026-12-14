@@ -1,0 +1,146 @@
+/* Portfolio Alloué Yapi Anselme — generated from tokens.json */
+
+:root, [data-theme="light"] {
+  --canvas: #f8f7ef;
+  --canvas-alt: #efeee4;
+  --surface: #fffef8;
+  --surface-sage: #dfe8cf;
+  --surface-quote: #e5e9d7;
+  --quote-ink: #384431;
+  --chip-bg: #ebefe2;
+  --surface-inverse: #202c1d;
+  --forest: #202c1d;
+  --sage: #dfe8cf;
+  --ink: #171c16;
+  --ink-muted: #525a4c;
+  --ink-inverse: #f4f3e8;
+  --ink-inverse-muted: #c8d6bf;
+  --lime: #ddfb75;
+  --on-lime: #171c16;
+  --olive: #485837;
+  --link: #485837;
+  --border: #dadccf;
+  --border-strong: #6f7966;
+  --focus-ring: #485837;
+  --danger: #b3261e;
+}
+
+[data-theme="dark"] {
+  --canvas: #10160f;
+  --canvas-alt: #171f16;
+  --surface: #1d281b;
+  --surface-sage: #26331f;
+  --surface-quote: #26331f;
+  --quote-ink: #e3ead6;
+  --chip-bg: #26331f;
+  --surface-inverse: #0b100a;
+  --forest: #2e3f29;
+  --sage: #3b4d34;
+  --ink: #f4f3e8;
+  --ink-muted: #b4c0a8;
+  --ink-inverse: #f4f3e8;
+  --ink-inverse-muted: #c8d6bf;
+  --lime: #ddfb75;
+  --on-lime: #171c16;
+  --olive: #a9bd8c;
+  --link: #ddfb75;
+  --border: #2b3a28;
+  --border-strong: #7f8b74;
+  --focus-ring: #ddfb75;
+  --danger: #ff8a7a;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --container-max: 1280px;
+  --touch-target: 48px;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+
+.display {
+  font-family: var(--font-sans);
+  font-size: 92px;
+  line-height: 88px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}

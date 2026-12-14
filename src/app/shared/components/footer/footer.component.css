@@ -1,1 +1,5 @@
-/* Footer specific styles if needed */
+.footer-rule {
+  height: 1px;
+  background: var(--ink-inverse-muted);
+  opacity: 0.25;
+}

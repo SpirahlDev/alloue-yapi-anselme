@@ -1,29 +1,27 @@
-<app-section-title title="Stack technique" sectionId="05"></app-section-title>
+<app-section-title title="Stack technique" tag="Stack" sectionId="05"></app-section-title>
 
-<section class="mt-10">
-    <div class="max-w-screen-md text-base sm:text-lg md:text-xl mb-8">
-        <p>
-            Les technologies que j'utilise au quotidien pour concevoir, développer et déployer des applications web et mobiles.
-        </p>
-    </div>
+<div class="max-w-screen-md lead text-ink-muted mb-8 md:mb-10">
+    <p>
+        Les technologies que j'utilise au quotidien pour concevoir, développer et déployer des applications web et mobiles.
+    </p>
+</div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        @for (group of groups(); track group.category) {
-            <div class="stack-group bg-white rounded-xl border border-gray-200 p-5">
-                <h3 class="text-base md:text-lg font-semibold mb-4">{{ group.label }}</h3>
-                <ul class="flex flex-wrap gap-2">
-                    @for (techno of group.technologies; track techno.name) {
-                        <li class="techno-chip" [title]="techno.description ?? techno.name">
-                            @if (getIconUrl(techno); as iconUrl) {
-                                <img [src]="iconUrl" [alt]="" width="20" height="20" loading="lazy">
-                            } @else {
-                                <span class="techno-fallback" aria-hidden="true">{{ techno.name.charAt(0) }}</span>
-                            }
-                            <span>{{ techno.name }}</span>
-                        </li>
-                    }
-                </ul>
-            </div>
-        }
-    </div>
-</section>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+    @for (group of groups(); track group.category) {
+        <div class="card">
+            <h3 class="mono-caps pb-3 mb-4 border-b border-border">{{ group.label }}</h3>
+            <ul class="flex flex-wrap gap-2">
+                @for (techno of group.technologies; track techno.name) {
+                    <li class="chip-tech techno-chip" [title]="techno.description ?? techno.name">
+                        @if (getIconUrl(techno); as iconUrl) {
+                            <img [src]="iconUrl" [alt]="" width="20" height="20" loading="lazy">
+                        } @else {
+                            <span class="techno-fallback" aria-hidden="true">{{ techno.name.charAt(0) }}</span>
+                        }
+                        <span>{{ techno.name }}</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</div>

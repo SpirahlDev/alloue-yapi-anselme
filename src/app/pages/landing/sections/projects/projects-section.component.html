@@ -1,14 +1,14 @@
-<app-section-title title="Projets" sectionId="04"></app-section-title>
+<app-section-title title="Projets" tag="Projets" sectionId="04"></app-section-title>
 
-<section class="mt-10">
-    <div class="max-w-screen-md text-base sm:text-lg md:text-xl mb-8">
+<section>
+    <div class="max-w-screen-md lead text-ink-muted mb-8 md:mb-10">
         <p>
             Une sélection de plateformes conçues pour des entreprises et pour mes propres produits, du besoin métier jusqu'à la mise en ligne.
         </p>
     </div>
 
     <!-- Projets phares -->
-    <h3 class="text-lg md:text-xl font-semibold mb-4">Projets phares</h3>
+    <h3 class="mono-caps text-ink-muted mb-4">Projets phares</h3>
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
         @for (project of featuredProjects; track project.title; let i = $index) {
             <article class="featured-card group" [style.animation-delay]="(i * 100) + 'ms'">
@@ -27,30 +27,30 @@
 
                 <div class="p-5 flex flex-col gap-3 flex-grow">
                     <div>
-                        <p class="text-xs uppercase tracking-wide text-[#6b7280]">
+                        <p class="mono-caps text-ink-muted">
                             {{project.company}}@if (project.company && project.role) { · }{{project.role}}
                         </p>
-                        <h4 class="text-lg md:text-xl font-semibold mt-1 leading-snug">{{project.title}}</h4>
+                        <h4 class="h3 mt-1">{{project.title}}</h4>
                         @if (getProjectDateRange(project); as range) {
-                            <p class="text-sm text-[#6b7280] mt-1 first-letter:uppercase">{{range}}</p>
+                            <p class="text-sm text-ink-muted mt-1 first-letter:uppercase">{{range}}</p>
                         }
                     </div>
 
-                    <p class="text-sm md:text-base text-[#4b4b4b]">{{project.placeholder}}</p>
+                    <p class="text-ink-muted">{{project.placeholder}}</p>
 
                     <ul class="flex flex-wrap gap-2 mt-auto">
                         @for (tech of (project.tags ?? []).slice(0, 4); track tech) {
-                            <li class="px-2 py-1 bg-blue-50 text-blue-700 rounded-md text-xs font-medium">{{tech}}</li>
+                            <li class="chip-tech">{{tech}}</li>
                         }
                         @if ((project.tags?.length ?? 0) > 4) {
-                            <li class="px-2 py-1 bg-gray-100 text-gray-600 rounded-md text-xs font-medium">+{{(project.tags?.length ?? 0) - 4}}</li>
+                            <li class="chip-tech">+{{(project.tags?.length ?? 0) - 4}}</li>
                         }
                     </ul>
 
-                    <div class="flex flex-wrap gap-2 pt-3 border-t border-gray-100">
-                        <button type="button" class="btn-secondary !py-2 !px-4 !text-sm" (click)="openProjectModal(project)">Détails</button>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-border">
+                        <button type="button" class="btn-secondary btn-sm" (click)="openProjectModal(project)">Détails</button>
                         @if (project.link) {
-                            <a [href]="project.link" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 !text-sm">Voir le projet</a>
+                            <a [href]="project.link" target="_blank" rel="noopener" class="btn-primary btn-sm">Voir le projet <span aria-hidden="true">↗</span></a>
                         }
                     </div>
                 </div>
@@ -60,7 +60,7 @@
 
     <!-- Autres projets -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-14 mb-5">
-        <h3 class="text-lg md:text-xl font-semibold">Autres projets</h3>
+        <h3 class="mono-caps text-ink-muted">Autres projets</h3>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
             @for (category of projectCategories; track category) {
                 <button type="button" class="filter-pill" [class.active]="selectedCategory === category"
@@ -93,21 +93,21 @@
         (click)="closeProjectModal()"
         [@fadeInOut]>
         <div 
-            class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl"
+            class="bg-surface border border-border rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
             (click)="$event.stopPropagation()"
             [@slideInOut]>
             
             <!-- Header du modal -->
-            <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-gray-200">
+            <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-border">
                 <div class="flex-1">
-                    <h2 class="text-lg sm:text-2xl font-bold text-gray-900 mb-1">{{selectedProjectForModal.title}}</h2>
+                    <h2 class="h2 mb-2">{{selectedProjectForModal.title}}</h2>
                     <div class="flex flex-col gap-1">
                         @if (selectedProjectForModal.company || selectedProjectForModal.role) {
-                            <p class="text-gray-700 font-medium">{{selectedProjectForModal.company}}@if (selectedProjectForModal.company && selectedProjectForModal.role) { · }{{selectedProjectForModal.role}}</p>
+                            <p class="text-ink font-medium">{{selectedProjectForModal.company}}@if (selectedProjectForModal.company && selectedProjectForModal.role) { · }{{selectedProjectForModal.role}}</p>
                         }
-                        <p class="text-gray-600">{{getProjectCategory(selectedProjectForModal)}}</p>
+                        <p class="text-ink-muted">{{getProjectCategory(selectedProjectForModal)}}</p>
                         @if (getProjectDateRange(selectedProjectForModal)) {
-                            <p class="text-sm text-gray-500">{{getProjectDateRange(selectedProjectForModal)}}</p>
+                            <p class="text-sm text-ink-muted">{{getProjectDateRange(selectedProjectForModal)}}</p>
                         }
                     </div>
                 </div>
@@ -117,18 +117,18 @@
                             [href]="selectedProjectForModal.link" 
                             target="_blank"
                             rel="noopener"
-                            class="bg-[var(--selection-color)] hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                            class="btn-primary btn-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/>
                             </svg>
-                            <span class="text-white">Voir le projet</span>
+                            <span>Voir le projet</span>
                         </a>
                     }
                     <button 
                         type="button"
                         aria-label="Fermer"
                         (click)="closeProjectModal()"
-                        class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                        class="p-2 hover:bg-canvas-alt rounded-md transition-colors">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -143,23 +143,23 @@
                     <!-- Description et détails -->
                     <div class="space-y-6">
                         <div>
-                            <h3 class="text-lg font-semibold text-gray-900 mb-3">À propos du projet</h3>
-                            <p class="text-gray-700 leading-relaxed">{{selectedProjectForModal.description}}</p>
+                            <h3 class="h3 mb-3">À propos du projet</h3>
+                            <p class="text-ink-muted">{{selectedProjectForModal.description}}</p>
                         </div>
 
                         <!-- Technologies utilisées -->
                         @if (getProjectTechnologies(selectedProjectForModal); as techs) {
                             <div >
-                                <h3 class="text-lg font-semibold text-gray-900 mb-3">Technologies utilisées</h3>
+                                <h3 class="h3 mb-3">Technologies utilisées</h3>
                                 <div class="flex flex-wrap gap-2" *ngIf="isStackDetailsAllowed(techs)">
                                     @for (tech of techs; track tech) {
-                                        <span  class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                                        <span  class="chip-tech">
                                             {{tech}}
                                         </span>
                                     }
                                 </div>
                                 <div *ngIf="!isStackDetailsAllowed(techs)" 
-                                     class="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 border border-dashed border-gray-300 rounded-lg text-gray-500 text-sm font-medium" 
+                                     class="inline-flex items-center gap-2 px-3 py-2 bg-canvas-alt border border-dashed border-border-strong rounded-md text-ink-muted text-sm font-medium" 
                                      title="Les technologies de ce projet sont confidentielles">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -174,15 +174,15 @@
                     <!-- Screenshots -->
                     <div>
                         @if (selectedProjectForModal.screenshots && selectedProjectForModal.screenshots.length > 0) {
-                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Captures d'écran</h3>
+                            <h3 class="h3 mb-3">Captures d'écran</h3>
                             <div class="grid grid-cols-1 gap-4">
                                 @for (screenshot of selectedProjectForModal.screenshots; track screenshot) {
                                     <div class="relative group">
                                         <img 
                                             [src]="getUri(screenshot)" 
                                             [alt]="'Capture d\'écran de ' + selectedProjectForModal.title"
-                                            class="w-full rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-lg"></div>
+                                            class="w-full rounded-md border border-border">
+                                        <div class="absolute inset-0 rounded-md"></div>
                                     </div>
                                 }
                             </div>

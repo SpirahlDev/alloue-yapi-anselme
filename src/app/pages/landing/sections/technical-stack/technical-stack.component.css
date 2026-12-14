@@ -1,13 +1,5 @@
 .techno-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 0.6rem;
-  background: var(--main-color);
-  border: 1px solid #e5e7eb;
-  font-size: 0.9rem;
-  font-weight: 500;
+  padding: 4px var(--space-2) 4px var(--space-2);
 }
 
 .techno-chip img {
@@ -21,9 +13,9 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 4px;
-  background: var(--secondary-color);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 700;
+  border-radius: 50%;
+  background: var(--surface-quote);
+  color: var(--quote-ink);
+  font-size: 11px;
+  font-weight: 500;
 }

@@ -25,4 +25,16 @@ export class ExperienceSectionComponent {
     const start = format(experience.start_date);
     return experience.end_date ? `${start} - ${format(experience.end_date)}` : `Depuis ${start}`;
   }
+
+  /** Sépare « Nom, description » en nom de projet et sous-titre ; sans virgule, tout est sous-titre. */
+  projectParts(experience: Experience): { name?: string; sub: string } | null {
+    const project = experience.project;
+    if (!project) return null;
+
+    const comma = project.indexOf(',');
+    if (comma === -1) return { sub: project };
+
+    const sub = project.slice(comma + 1).trim();
+    return { name: project.slice(0, comma), sub: sub.charAt(0).toUpperCase() + sub.slice(1) };
+  }
 }

@@ -1,11 +1,4 @@
-<div id="{{getAnchorName()}}" class="flex items-center gap-5 mt-8">
-    <span class="section-number text-lg sm:text-xl md:text-2xl">{{id}}</span>
-
-    <h2> 
-        <span class="text-[var(--secondary-color)] text-lg sm:text-xl md:text-3xl font-semibold">
-            {{name}}
-        </span>
-    </h2>
-
-    <div class="h-[2px] bg-[var(--primary-color)] w-20 mt-1"></div>
+<div id="{{getAnchorName()}}" class="mb-8 md:mb-10">
+    <span [class]="inverse() ? 'mono-caps text-lime' : 'section-tag'">{{id}} / {{tag()}}</span>
+    <h2 class="h1 mt-5" [class.text-ink-inverse]="inverse()">{{heading() || name}}</h2>
 </div>

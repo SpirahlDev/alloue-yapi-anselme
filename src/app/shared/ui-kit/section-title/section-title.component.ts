@@ -10,6 +10,9 @@ import { generateSlug } from '../../../core/utils/utils';
 export class SectionTitleComponent {
   readonly sectionId=input<string>('');
   readonly title=input<string>('');
+  readonly tag=input<string>('');
+  readonly heading=input<string>('');
+  readonly inverse=input<boolean>(false);
 
   get id(){
     return this.sectionId();

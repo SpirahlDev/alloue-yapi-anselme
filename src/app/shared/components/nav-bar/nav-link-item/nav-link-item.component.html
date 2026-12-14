@@ -1,5 +1,5 @@
 <div class="leading-none group">
-    <div class="uppest section-number text-end">
+    <div class="uppest font-mono text-[11px] text-ink-muted text-end">
         @if (hasCustomSymbol()) {
             {{linkTitle()?.customSymbol}}
         }@else {
@@ -7,7 +7,7 @@
         }
     </div>
     <div class="down relative">
-        <p>
+        <p class="font-medium">
             <span class="absolute -bottom-3 -left-2 text-lg font-medium opacity-0
                 duration-300 ease-out
                 group-hover:opacity-100 group-hover:-bottom-1">/</span>

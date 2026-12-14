@@ -1,9 +1,10 @@
-.nav-link-slash{
-    font-family: 'Outfit';
+.nav-link {
+    color: var(--ink);
 }
+
 .nav-link.active ::ng-deep p {
     text-decoration: underline;
-    text-decoration-color: var(--primary-color);
+    text-decoration-color: var(--olive);
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
 }

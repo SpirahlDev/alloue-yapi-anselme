@@ -1,15 +1,14 @@
-<app-section-title title="Contact" sectionId="07"></app-section-title>
+<app-section-title title="Contact" tag="Contact" heading="Un projet, un poste, une question ?" [inverse]="true" sectionId="07"></app-section-title>
 
 @if (cv(); as owner) {
-<section class="mt-10 contact-card">
+<div class="contact-grid">
     <div class="max-w-xl">
-        <h3 class="text-2xl md:text-3xl font-semibold leading-snug">Un projet, un poste, une question ?</h3>
-        <p class="mt-3 text-base md:text-lg text-[#4b4b4b]">
+        <p class="lead text-ink-inverse-muted">
             Écrivez-moi, je réponds en général sous 24 heures.
         </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-            <a [href]="'mailto:' + owner.email" class="btn-primary">M'écrire un e-mail</a>
-            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary">Télécharger mon CV</a>
+        <div class="mt-8 flex flex-wrap gap-3 sm:gap-4">
+            <a [href]="'mailto:' + owner.email" class="btn-primary">M'écrire un e-mail <span aria-hidden="true">↗</span></a>
+            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary">Télécharger mon CV <span aria-hidden="true">↓</span></a>
         </div>
     </div>
 
@@ -31,5 +30,5 @@
             <a [href]="owner.socialLinks.github" target="_blank" rel="noopener">SpirahlDev</a>
         </li>
     </ul>
-</section>
+</div>
 }
