@@ -7,3 +7,7 @@ export function generateSlug(str: string): string {
       .replace(/^-+/, '')          // Supprime les tirets au début
       .replace(/-+$/, '');         // Supprime les tirets à la fin
 }
+
+export function formatYearRange(start: number, end?: number): string {
+    return end ? `${start} - ${end}` : `Depuis ${start}`;
+}

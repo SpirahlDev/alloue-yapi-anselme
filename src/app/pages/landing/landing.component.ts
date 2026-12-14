@@ -10,6 +10,8 @@ import { SectionTitleComponent } from "../../shared/ui-kit/section-title/section
 import { AnselmeAlloue } from "../../core/model/anselme-alloue";
 import { BaseService } from "../../core/services/base.service";
 import { ExperienceSectionComponent } from "./sections/experiences/experience-section.component";
+import { InfoPopoverComponent } from "../../shared/ui-kit/info-popover/info-popover.component";
+import { ESATIC, UNIVERSITE_COTE_D_AZUR } from "../../core/database/institutions-data";
 import { EducationSectionComponent } from "./sections/education/education-section.component";
 
 @Component({
@@ -24,12 +26,15 @@ import { EducationSectionComponent } from "./sections/education/education-sectio
     TechnicalStackComponent,
     EducationSectionComponent,
     ContactSectionComponent,
+    InfoPopoverComponent,
   ],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })
 export class LandingComponent {
   owner: AnselmeAlloue;
+  readonly esatic = ESATIC;
+  readonly universiteCoteDAzur = UNIVERSITE_COTE_D_AZUR;
 
   constructor(public personalDataService: PersonalDataService, public baseService: BaseService) {
     this.owner = this.personalDataService.me;

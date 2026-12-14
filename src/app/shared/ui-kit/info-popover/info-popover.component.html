@@ -1,0 +1,41 @@
+<button #trigger type="button" class="popover-trigger"
+        aria-haspopup="dialog" [attr.aria-expanded]="isOpen()" [attr.aria-controls]="isOpen() ? 'popover-' + institution().name : null"
+        (click)="toggle()" (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave($event)">
+    <ng-content></ng-content>
+</button>
+
+@if (isOpen()) {
+    <div #panel class="popover-panel" role="dialog" [id]="'popover-' + institution().name" [attr.aria-label]="institution().name"
+         [style.top.px]="top()" [style.left.px]="left()" [style.visibility]="isPlaced() ? 'visible' : 'hidden'"
+         (pointerenter)="cancelClose()" (pointerleave)="scheduleClose()">
+
+        @if (institution().image; as image) {
+            <img class="popover-image" [src]="getUri(image)" alt="" width="480" height="233" loading="lazy">
+        }
+
+        <div class="popover-body">
+            <p class="popover-name">{{ institution().name }}</p>
+            @if (institution().fullName) {
+                <p class="popover-full-name">{{ institution().fullName }}</p>
+            }
+            <p class="popover-label">Localisation</p>
+            <p class="popover-value">{{ institution().location }}</p>
+
+            @if (institution().programs.length) {
+                <p class="popover-label">Parcours</p>
+                <ul class="popover-programs">
+                    @for (program of institution().programs; track program.title) {
+                        <li>
+                            <span class="popover-value">{{ program.title }}</span>
+                            <span [class]="program.isCurrent ? 'chip-date' : 'chip-tech popover-period'">{{ program.period }}</span>
+                        </li>
+                    }
+                </ul>
+            }
+
+            @if (institution().note) {
+                <p class="popover-note">{{ institution().note }}</p>
+            }
+        </div>
+    </div>
+}
