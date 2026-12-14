@@ -57,6 +57,15 @@
                             Depuis avril 2026, je développe AVISQO chez ONIRIS, une plateforme SaaS d'analyse de la satisfaction client.
                             En parallèle, je prépare un Master en Mobiquité et intégration des systèmes à l'ESATIC, en partenariat avec l'Université Côte d'Azur.
                         </p>
+
+                        <div class="!mt-10">
+                            <h3 class="mono-caps text-ink-muted">Compétences</h3>
+                            <ul class="flex flex-wrap gap-2 mt-3">
+                                @for (skill of personalDataService.skills; track skill) {
+                                    <li><app-tag-pill [value]="skill"></app-tag-pill></li>
+                                }
+                            </ul>
+                        </div>
                     </div>
 
                     <div class="self-start">
@@ -76,13 +85,6 @@
                                 </div>
                             </div>
                         </dl>
-
-                        <h3 class="mono-caps mt-8 text-ink-muted">Compétences</h3>
-                        <ul class="flex flex-wrap gap-2 mt-3">
-                            @for (skill of personalDataService.skills; track skill) {
-                                <li><app-tag-pill [value]="skill"></app-tag-pill></li>
-                            }
-                        </ul>
                     </div>
                 </div>
             </div>
