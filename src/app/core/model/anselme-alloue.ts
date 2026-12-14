@@ -16,7 +16,6 @@ export class AnselmeAlloue extends Person {
   readonly fullName = 'Yapi Anselme Emmanuel Alloué';
   readonly title = 'Ingénieur Logiciel';
   readonly tagline = 'Je conçois des solutions logicielles qui transforment des besoins complexes en expériences utilisateur claires, accessibles et performantes.';
-  readonly status = 'Ingénieur logiciel chez ONIRIS · Master à l’ESATIC';
   readonly email = 'anselmealloue@gmail.com';
   readonly cvPath = '/assets/cv/CV-ALLOUE_YAPI-INGENIEUR-LOGICIEL-11_2026.pdf';
 
