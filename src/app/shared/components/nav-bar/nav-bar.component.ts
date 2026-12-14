@@ -15,6 +15,9 @@ export class NavBarComponent {
   navLinks:INavLink[] = [
     {
       title:'À propos'
+    },
+    {
+      title:'Expériences'
     },    
     {
       title:'Projets'

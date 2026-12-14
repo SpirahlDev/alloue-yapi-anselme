@@ -1,0 +1,48 @@
+<app-section-title title="Expériences" sectionId="03"></app-section-title>
+
+<section class="mt-10">
+    <div class="max-w-screen-md text-base sm:text-lg md:text-xl mb-6 sm:mb-8">
+        <p>
+            Mon parcours professionnel : des missions concrètes, menées pour des entreprises et des clients, de la conception à la mise en production.
+        </p>
+    </div>
+
+    <ol class="timeline max-w-screen-lg">
+        @for (experience of experiences(); track experience.company + experience.start_date; let i = $index) {
+            <li class="timeline-item" [style.animation-delay.ms]="i * 100">
+                <span class="timeline-dot" [class.current]="experience.isCurrent"></span>
+
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                    <h3 class="text-lg md:text-xl font-semibold">
+                        {{ experience.role }}
+                        <span class="font-normal text-[#5a5a5a]">· {{ experience.company }}</span>
+                    </h3>
+                    <p class="text-sm text-[#5a5a5a] whitespace-nowrap first-letter:uppercase">{{ getDateRange(experience) }}</p>
+                </div>
+
+                @if (experience.location || experience.type) {
+                    <p class="text-sm text-[#5a5a5a] mt-1">
+                        {{ experience.location }}@if (experience.location && experience.type) { · }{{ experience.type }}
+                    </p>
+                }
+
+                <ul class="missions mt-3 text-base md:text-lg">
+                    @for (mission of experience.missions; track $index) {
+                        <li>{{ mission }}</li>
+                    }
+                </ul>
+
+                @if (experience.tags?.length || experience.link) {
+                    <div class="flex flex-wrap items-center gap-2 mt-3">
+                        @for (tag of experience.tags; track tag) {
+                            <span class="tag">{{ tag }}</span>
+                        }
+                        @if (experience.link) {
+                            <a [href]="experience.link" target="_blank" rel="noopener" class="text-sm underline decoration-2 decoration-[var(--primary-color)] underline-offset-4">Voir le projet</a>
+                        }
+                    </div>
+                }
+            </li>
+        }
+    </ol>
+</section>

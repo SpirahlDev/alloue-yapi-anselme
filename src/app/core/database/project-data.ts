@@ -11,7 +11,7 @@ export const PROJECTS_DATA: IProject[] = [
       `,
     category: ProjectCategory.WEB_APPLICATION,
     start_date: new Date('2025-04-01'),
-    end_date: new Date('2025-06-31'),
+    end_date: new Date('2025-06-30'),
     link: '',
     screenshots: [
       '/assets/projects/file-transfer/screen-1.png',

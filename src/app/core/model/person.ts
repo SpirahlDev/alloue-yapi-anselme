@@ -1,12 +1,15 @@
 import { IPerson } from "../interfaces/IPerson";
 import { IProject } from "../interfaces/IProject";
 import { ITechnology } from "../interfaces/ITechnology";
+import { IExperience } from "../interfaces/IExperience";
+import { Experience } from "./experience";
 import { Project } from "./project";
 import { Technology } from "./technology";
 
 export abstract class Person implements IPerson{
     localisation:string = "";
     projects : Project[]=[];
+    experiences : Experience[]=[];
     technologies : Technology[]=[];
     skills:string[]=[];
     birthDate: Date = new Date();
@@ -14,6 +17,7 @@ export abstract class Person implements IPerson{
 
     protected technoRawData: ITechnology[]=[];
     protected projectRawData: IProject[]=[];
+    protected experienceRawData: IExperience[]=[];
 
     constructor(){
         // Les méthodes d'initialisation sont appelées par les classes enfants
@@ -37,6 +41,10 @@ export abstract class Person implements IPerson{
         });
     
         this.projects.push(...projectList);
+    }
+
+    loadExperiences(){
+        this.experiences.push(...this.experienceRawData.map((exp)=>new Experience(exp)));
     }
 
     get age(){

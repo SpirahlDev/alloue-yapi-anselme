@@ -1,12 +1,15 @@
+import { IExperience } from '../interfaces/IExperience';
 import { IProject } from '../interfaces/IProject';
 import { ITechnology} from '../interfaces/ITechnology';
 import { Person } from './person';
 import { PROJECTS_DATA } from '../database/project-data';
 import { TECHNICAL_STACKS } from '../database/technical-stack-data';
+import { EXPERIENCES_DATA } from '../database/experience-data';
 
 export class AnselmeAlloue extends Person {
   protected override technoRawData: ITechnology[] = TECHNICAL_STACKS;
   protected override projectRawData: IProject[] = PROJECTS_DATA;
+  protected override experienceRawData: IExperience[] = EXPERIENCES_DATA;
  
   socialLinks={
     github:"https://github.com/SpirahlDev",
@@ -23,6 +26,7 @@ export class AnselmeAlloue extends Person {
     this.loadSkills();
     this.loadTechnologies();
     this.loadProject();
+    this.loadExperiences();
   }
 
   loadSkills() {

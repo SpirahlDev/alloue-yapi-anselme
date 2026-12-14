@@ -28,6 +28,10 @@ export class PersonalDataService {
     return this._me.projects;
   }
 
+  get experiences() {
+    return this._me.experiences;
+  }
+
   get technologies() {
     return this._me.technologies;
   }

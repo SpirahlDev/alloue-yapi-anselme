@@ -16,6 +16,7 @@ import { TechnicalStackComponent } from "./sections/technical-stack/technical-st
 import { SectionTitleComponent } from "../../shared/ui-kit/section-title/section-title.component";
 import { AnselmeAlloue } from "../../core/model/anselme-alloue";
 import { BaseService } from "../../core/services/base.service";
+import { ExperienceSectionComponent } from "./sections/experiences/experience-section.component";
 
 
 @Component({
@@ -27,7 +28,7 @@ import { BaseService } from "../../core/services/base.service";
     InputGroupAddonModule,
     CommonModule,
     InputTextModule, FooterComponent,
-    RippleModule, RealisationSectionComponent, ContactSectionComponent, FooterComponent, TagPillComponent, TechnicalStackComponent, SectionTitleComponent],
+    RippleModule, RealisationSectionComponent, ContactSectionComponent, FooterComponent, TagPillComponent, TechnicalStackComponent, SectionTitleComponent, ExperienceSectionComponent],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })
