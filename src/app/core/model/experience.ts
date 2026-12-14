@@ -3,6 +3,7 @@ import { ExperienceType, IExperience } from "../interfaces/IExperience";
 export class Experience implements IExperience {
     declare role: string;
     declare company: string;
+    declare project?: string;
     declare location?: string;
     declare type?: ExperienceType;
     declare start_date: Date;

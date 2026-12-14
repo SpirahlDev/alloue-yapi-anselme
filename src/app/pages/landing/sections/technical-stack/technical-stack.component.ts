@@ -1,58 +1,39 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { AnselmeAlloue } from '../../../../core/model/anselme-alloue';
-import { CommonModule } from '@angular/common';
-import { PanelModule } from 'primeng/panel';
-import { TabsModule } from 'primeng/tabs';
-import { TechnologyCardComponent } from '../../../../shared/components/technology-card/technology-card.component';
 import { Technology } from '../../../../core/model/technology';
+import { TechnoCategory } from '../../../../core/interfaces/ITechnology';
+import { BaseService } from '../../../../core/services/base.service';
 import { SectionTitleComponent } from "../../../../shared/ui-kit/section-title/section-title.component";
+
+interface TechnologyGroup {
+  category: TechnoCategory;
+  label: string;
+  technologies: Technology[];
+}
 
 @Component({
   selector: 'app-technical-stack',
-  imports: [ TabsModule, TechnologyCardComponent, CommonModule, PanelModule, SectionTitleComponent],
+  imports: [SectionTitleComponent],
   templateUrl: './technical-stack.component.html',
   styleUrl: './technical-stack.component.css'
 })
 export class TechnicalStackComponent {
-  readonly cv=input<AnselmeAlloue>();
+  readonly cv = input<AnselmeAlloue>();
 
-  categoryList:string[]=[];
-    technologies:Technology[]=[];
-  
-    tabIndex=0;
-  
-    constructor(){
-      this.categoryList=Technology.getAllCategories();
-      console.log(this.categoryList);
-    }
-  
-  
-    ngOnInit(){
-      this.loadTechnologies();
-    }
-  
-  
-    loadTechnologies(){
-      this.technologies=this.cv()?.technologies || [];
-      console.log(this.cv()?.technologies)
-    }
-  
-    getCurrentTechno(index:number){
-      const currentTech=this.technologies
-        .filter(techno=>techno.category==this.categoryList[index]);
-      return currentTech;
-    }
-  
-  
-  
-    getCustomStyle(techno:Technology){
-      switch (techno.name) {
-        // case "Angular":
-        //     return "width:150px;"
-        // case "Tailwind CSS":
-        //     return "width:150px;"
-        default:
-          return "width:70px;"
-      }
-    }
+  readonly groups = computed<TechnologyGroup[]>(() => {
+    const technologies = this.cv()?.technologies ?? [];
+    return Technology.getAllCategories()
+      .map(category => ({
+        category,
+        label: Technology.getCategoryLabel(category),
+        technologies: technologies.filter(techno => techno.category === category),
+      }))
+      .filter(group => group.technologies.length > 0);
+  });
+
+  constructor(private baseService: BaseService) {}
+
+  getIconUrl(techno: Technology): string | null {
+    return techno.iconUrl ? this.baseService.getLink(techno.iconUrl) : null;
+  }
 }

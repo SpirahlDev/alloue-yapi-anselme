@@ -3,7 +3,7 @@
 <section class="mt-10">
     <div class="max-w-screen-md text-base sm:text-lg md:text-xl mb-6 sm:mb-8">
         <p>
-            Mon parcours professionnel : des missions concrètes, menées pour des entreprises et des clients, de la conception à la mise en production.
+            Mon parcours professionnel, du plus récent au plus ancien : des plateformes conçues et livrées pour des entreprises, de l’architecture à la mise en production.
         </p>
     </div>
 
@@ -19,6 +19,10 @@
                     </h3>
                     <p class="text-sm text-[#5a5a5a] whitespace-nowrap first-letter:uppercase">{{ getDateRange(experience) }}</p>
                 </div>
+
+                @if (experience.project) {
+                    <p class="text-base md:text-lg font-medium mt-1">{{ experience.project }}</p>
+                }
 
                 @if (experience.location || experience.type) {
                     <p class="text-sm text-[#5a5a5a] mt-1">
@@ -38,7 +42,7 @@
                             <span class="tag">{{ tag }}</span>
                         }
                         @if (experience.link) {
-                            <a [href]="experience.link" target="_blank" rel="noopener" class="text-sm underline decoration-2 decoration-[var(--primary-color)] underline-offset-4">Voir le projet</a>
+                            <a [href]="experience.link" target="_blank" rel="noopener" class="text-sm underline decoration-2 decoration-[var(--primary-color)] underline-offset-4">Voir l'application</a>
                         }
                     </div>
                 }

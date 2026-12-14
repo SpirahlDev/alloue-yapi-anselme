@@ -5,6 +5,9 @@ export class Project implements IProject{
     declare placeholder: string;
     declare description: string;
     declare category: ProjectCategory;
+    declare role?: string | undefined;
+    declare company?: string | undefined;
+    declare featured?: boolean | undefined;
     declare start_date?: Date | undefined;
     declare end_date?: Date | undefined;
     declare link?: string | undefined;

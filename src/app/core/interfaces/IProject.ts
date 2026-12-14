@@ -1,8 +1,6 @@
 export enum ProjectCategory {
-    WEB_APPLICATION = "Web Application",
-    // API_BACKEND = "API Backend", 
-    MOBILE_APP = "Mobile App",
-    ECOMMERCE = "E-commerce",
+    WEB_APPLICATION = "Application web",
+    MOBILE_APP = "Application mobile",
 }
 
 export interface IProject{
@@ -10,6 +8,9 @@ export interface IProject{
     placeholder:string, // Description courte (92-100 caractères max)
     description:string, // Description complète
     category:ProjectCategory, // Catégorie du projet
+    role?:string, // Rôle tenu sur le projet
+    company?:string, // Entreprise ou client
+    featured?:boolean, // Mis en avant dans "Projets phares"
     start_date?: Date, // Date de début du projet (optionnel)
     end_date?: Date, // Date de fin du projet (optionnel)
     link?:string, // Lien vers le projet (optionnel)

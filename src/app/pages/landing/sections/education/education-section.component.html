@@ -1,0 +1,16 @@
+<app-section-title title="Formation" sectionId="06"></app-section-title>
+
+<section class="mt-10">
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        @for (education of cv()?.education ?? []; track education.degree) {
+            <li class="bg-white rounded-xl border border-gray-200 p-5 flex flex-col gap-1">
+                <p class="text-sm text-[#5a5a5a]">{{ getPeriod(education) }}</p>
+                <h3 class="text-base md:text-lg font-semibold leading-snug">{{ education.degree }}</h3>
+                <p class="text-sm md:text-base">{{ education.school }}</p>
+                @if (education.note) {
+                    <p class="text-sm text-[#5a5a5a] mt-1">{{ education.note }}</p>
+                }
+            </li>
+        }
+    </ul>
+</section>

@@ -1,17 +1,16 @@
-import { Component, input } from '@angular/core';
+import { Component, HostListener, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AnselmeAlloue } from '../../../../core/model/anselme-alloue';
 import { SectionTitleComponent } from "../../../../shared/ui-kit/section-title/section-title.component";
 import { Project } from '../../../../core/model/project';
 import { ProjectCategory } from '../../../../core/interfaces/IProject';
 import { trigger, transition, style, animate } from '@angular/animations';
-import { TabsModule } from 'primeng/tabs';
 import { ProjectCardComponent } from '../../../../shared/components/project-card/project-card.component';
 import { BaseService } from '../../../../core/services/base.service';
 
 @Component({
   selector: 'app-realisation-section',
-  imports: [CommonModule, SectionTitleComponent, TabsModule, ProjectCardComponent],
+  imports: [CommonModule, SectionTitleComponent, ProjectCardComponent],
   templateUrl: './projects-section.component.html',
   styleUrl: './projects-section.component.css',
   animations: [
@@ -37,33 +36,45 @@ import { BaseService } from '../../../../core/services/base.service';
 })
 export class RealisationSectionComponent {
   readonly cv = input<AnselmeAlloue>();
-  
+
+  static readonly ALL_CATEGORIES = 'Tous';
+
   selectedProjectForModal: Project | null = null;
-  tabIndex: number = 0;
-  
-  // Catégories de projets avec "Tous" en premier puis les valeurs de l'enum
+  selectedCategory: string = RealisationSectionComponent.ALL_CATEGORIES;
+
   projectCategories: string[] = [
-    'Tous',
+    RealisationSectionComponent.ALL_CATEGORIES,
     ...Object.values(ProjectCategory)
   ];
 
   constructor(private baseService:BaseService){}
-  ngOnInit() {
-    // Pas besoin d'initialisation particulière
-  }
 
   get projectList(): Project[] {
-    return this.cv()?.projects || [];
+    return [...(this.cv()?.projects || [])].sort(
+      (a, b) => new Date(b.start_date ?? 0).getTime() - new Date(a.start_date ?? 0).getTime()
+    );
   }
 
-  getProjectsForCategory(categoryIndex: number): Project[] {
-    if (categoryIndex === 0) { // "Tous"
-      return this.projectList;
+  get featuredProjects(): Project[] {
+    return this.projectList.filter(project => project.featured);
+  }
+
+  private get nonFeaturedProjects(): Project[] {
+    return this.projectList.filter(project => !project.featured);
+  }
+
+  get otherProjects(): Project[] {
+    if (this.selectedCategory === RealisationSectionComponent.ALL_CATEGORIES) {
+      return this.nonFeaturedProjects;
     }
-    const category = this.projectCategories[categoryIndex];
-    return this.projectList.filter(project => 
-      project.category === category
-    );
+    return this.nonFeaturedProjects.filter(project => project.category === this.selectedCategory);
+  }
+
+  countForCategory(category: string): number {
+    if (category === RealisationSectionComponent.ALL_CATEGORIES) {
+      return this.nonFeaturedProjects.length;
+    }
+    return this.nonFeaturedProjects.filter(project => project.category === category).length;
   }
 
   openProjectModal(project: Project): void {
@@ -72,70 +83,21 @@ export class RealisationSectionComponent {
     document.body.style.overflow = 'hidden';
   }
 
+  @HostListener('document:keydown.escape')
   closeProjectModal(): void {
+    if (!this.selectedProjectForModal) {
+      return;
+    }
     this.selectedProjectForModal = null;
-    // Restaurer le scroll du body
     document.body.style.overflow = 'auto';
   }
 
   getProjectCategory(project: Project): string {
-    // Utiliser directement le champ category du projet
     return project.category || ProjectCategory.WEB_APPLICATION;
   }
 
   getProjectTechnologies(project: Project): string[] {
-    // Utiliser les tags s'ils existent, sinon logique de fallback
-    if (project.tags && project.tags.length > 0) {
-      // Filtrer les tags pour ne garder que les technologies (pas les catégories)
-      const techTags = project.tags.filter(tag => 
-        !Object.values(ProjectCategory).includes(tag as ProjectCategory)
-      );
-      return techTags.length > 0 ? techTags : project.tags;
-    }
-    
-    // Fallback: logique d'extraction automatique si pas de tags
-    const description = project.description.toLowerCase();
-    const technologies: string[] = [];
-    
-    const techMap: { [key: string]: string } = {
-      'angular': 'Angular',
-      'laravel': 'Laravel',
-      'quarkus': 'Quarkus',
-      'java': 'Java',
-      'nodejs': 'Node.js',
-      'node.js': 'Node.js',
-      'flutter': 'Flutter',
-      'javascript': 'JavaScript',
-      'typescript': 'TypeScript',
-      'tailwind': 'Tailwind CSS',
-      'mysql': 'MySQL',
-      'postgresql': 'PostgreSQL',
-      'jwt': 'JWT',
-      'pgp': 'PGP',
-      'sftp': 'SFTP'
-    };
-    
-    Object.keys(techMap).forEach(tech => {
-      if (description.includes(tech)) {
-        technologies.push(techMap[tech]);
-      }
-    });
-    
-    return technologies.length > 0 ? [...new Set(technologies)] : ['Web', 'Application'];
-  }
-
-  getProjectCategoryIcon(categoryIndex: number): string {
-    const categoryIconMap: { [key: number]: string } = {
-      0: '', // Tous - pas d'icône spécifique dans le dossier
-      1: 'FRONTEND', // Web Application -> FRONTEND
-      2: 'BACKEND', // API Backend -> BACKEND  
-      3: 'MOBILE', // Mobile App -> MOBILE
-      4: '', // E-commerce - pas d'icône spécifique dans le dossier
-      5: 'TOOLS' // Système de gestion -> TOOLS
-    };
-    
-    const iconName = categoryIconMap[categoryIndex];
-    return iconName ? `/icons/tech-categories/${iconName}.svg` : '';
+    return project.tags ?? [];
   }
 
   getProjectDateRange(project: Project): string | null {

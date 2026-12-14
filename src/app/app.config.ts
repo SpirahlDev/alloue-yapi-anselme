@@ -1,8 +1,6 @@
 import { ApplicationConfig, Injectable, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeng/themes/aura';
 
 import { routes } from './app.routes'; 
 import { environment } from '../environments/environment';
@@ -14,15 +12,7 @@ export const appConfig: ApplicationConfig = {
       scrollPositionRestoration: 'enabled',
       anchorScrolling:'enabled'
     })),
-    provideAnimationsAsync(),
-    providePrimeNG({
-      theme: {
-          preset: Aura,
-          options: {
-              darkModeSelector: false
-          }
-      }
-    })
+    provideAnimationsAsync()
   ]
 };
 

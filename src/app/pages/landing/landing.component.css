@@ -1,19 +1,54 @@
-
-.skill-selected{
-    background-color: var(--selection-color);
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  font-size: 0.85rem;
+  color: var(--secondary-color);
 }
 
-.skill-selected p{
-    color: white;
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
 }
 
-.container {
-    border: 1px dashed transparent;
-    border-image: repeating-linear-gradient(
-        90deg,
-        black 0,
-        black 10px,
-        transparent 10px,
-        transparent 20px
-    ) 1;
+.social-link {
+  display: inline-flex;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: #1b1b1b;
+  transition: background-color 0.2s;
+}
+
+.social-link:hover {
+  background: #ececec;
+}
+
+.info-card {
+  align-self: start;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.info-card dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.info-card dd {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  color: var(--secondary-color);
 }

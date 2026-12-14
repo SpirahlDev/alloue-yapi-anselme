@@ -32,20 +32,23 @@
         </div>
 
         <!-- Desktop Navigation -->
-        <div class="hidden md:block">
-            <ul class="flex gap-6 lg:gap-8">
+        <div class="hidden lg:flex items-center gap-8">
+            <ul class="flex gap-6 xl:gap-8">
                 @for (link of navLinks; track $index) {
                     <li>
-                        <a [routerLink]="'/'" [fragment]="getAnchorName(link)" (click)="closeMenu()">
-                            <app-nav-link-item [linkNumber]="$index+1" [linkTitle]="link"></app-nav-link-item>
+                        <a [routerLink]="'/'" [fragment]="getAnchorName(link)" (click)="closeMenu()"
+                           class="nav-link" [class.active]="activeAnchor === getAnchorName(link)"
+                           [attr.aria-current]="activeAnchor === getAnchorName(link) ? 'location' : null">
+                            <app-nav-link-item [linkNumber]="$index+2" [linkTitle]="link"></app-nav-link-item>
                         </a>
                     </li>
                 }
             </ul>
+            <a [href]="cvUrl" target="_blank" rel="noopener" class="btn-primary !py-2 !px-4 !text-sm">CV</a>
         </div>
 
         <!-- Mobile Menu Button -->
-        <div class="md:hidden">
+        <div class="lg:hidden">
             <button 
                 (click)="toggleMenu()" 
                 class="p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-colors"
@@ -74,7 +77,7 @@
 
     <!-- Mobile Navigation Menu -->
     <div 
-        class="md:hidden fixed inset-0 top-20 z-50 bg-[var(--main-color)] transform transition-transform duration-300 ease-in-out"
+        class="lg:hidden fixed inset-0 top-20 z-50 bg-[var(--main-color)] transform transition-transform duration-300 ease-in-out"
         [class.translate-x-0]="isMenuOpen"
         [class.translate-x-full]="!isMenuOpen">
         
@@ -89,13 +92,16 @@
                             class="block w-full text-left py-3 px-2 rounded-md hover:bg-gray-100 transition-colors">
                             <div class="flex items-center gap-3">
                                 <span class="section-number text-[var(--selection-color)] font-mono text-sm">
-                                    0{{$index + 1}}.
+                                    0{{$index + 2}}.
                                 </span>
                                 <span class="text-lg font-medium">{{link.title}}</span>
                             </div>
                         </a>
                     </li>
                 }
+                <li class="pt-2">
+                    <a [href]="cvUrl" target="_blank" rel="noopener" class="btn-primary w-full justify-center" (click)="closeMenu()">Télécharger mon CV</a>
+                </li>
             </ul>
         </div>
     </div>

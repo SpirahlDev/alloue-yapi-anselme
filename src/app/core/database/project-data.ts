@@ -1,229 +1,191 @@
 import { IProject, ProjectCategory } from "../interfaces/IProject";
 
+// Trié du plus récent au plus ancien. `featured` = affiché dans "Projets phares".
 export const PROJECTS_DATA: IProject[] = [
   {
-    title: 'Plateforme sécurisée de transfert de fichiers interentreprises',
-    placeholder: 'Transfert de fichiers sensibles avec chiffrement PGP et envoi SFTP',
+    title: 'AVISQO',
+    placeholder: 'Plateforme SaaS de mesure de la satisfaction client et de collecte d’avis',
     description:
-      `Cette application web sécurisée permet à des entreprises d’échanger des fichiers sensibles avec chiffrement PGP de bout en bout et transfert automatisé vers un serveur SFTP. 
-       Chaque utilisateur possède sa clé PGP unique, et le chiffrement est réalisé côté client via OpenPGP.js. 
-       Le backend, en Node.js avec Express, gère l’authentification, l’administration des clés et les transferts SFTP, tout en respectant le RGPD. 
-      `,
+      `AVISQO est une plateforme SaaS de mesure de la satisfaction client et de collecte d’avis, destinée aux entreprises et réseaux multi-sites d’Afrique de l’Ouest francophone.
+       Les avis sont collectés via QR Codes, formulaires dynamiques et votes sécurisés, puis restitués dans des tableaux de bord analytiques en temps réel pour suivre et améliorer l’expérience client.`,
     category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2025-04-01'),
-    end_date: new Date('2025-06-30'),
+    role: 'Ingénieur logiciel',
+    company: 'ONIRIS',
+    featured: true,
+    start_date: new Date('2026-04-01'),
     link: '',
-    screenshots: [
-      '/assets/projects/file-transfer/screen-1.png',
-      '/assets/projects/file-transfer/screen-2.png'
-    ],
-    tags: ['OpenPGP.js', 'Node.js', 'Express', 'Angular', 'SFTP', 'Web Worker', 'SSH'],
+    screenshots: [],
+    tags: ['Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'React', 'OpenRouter'],
   },
   {
-    title: 'Plateforme d\'authentification de signatures électroniques',
-    placeholder: 'Vérification automatisée des signatures électroniques sur documents uploadés',
-    description: `Développée pour une autorité de certification, cette plateforme permet aux utilisateurs de vérifier la validité de signatures électroniques présentes dans des documents uploadés.  
-      Le projet assure conformité avec les standards de signatures électroniques, tout en garantissant sécurité et traçabilité des opérations.`,
+    title: '1erscore',
+    placeholder: 'Plateforme de gestion de tournois sportifs avec suivi en temps réel',
+    description:
+      `1erscore est une plateforme de gestion de tournois qui rend les compétitions sportives plus accessibles et professionnelles.
+       Les organisateurs disposent d’outils de gestion complets, les fans suivent les matchs en temps réel et les participants gagnent en visibilité.
+       Architecture microservices, avec des services temps réel basés sur WebSocket et Redis Streams.`,
     category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2024-05-01'),
-    end_date: new Date('2024-07-01'),
+    role: 'Développeur backend & architecte logiciel',
+    company: 'Projet personnel',
+    featured: true,
+    start_date: new Date('2025-06-01'),
+    link: 'https://1erscore.com/manager',
+    screenshots: ['/assets/projects/1erscore/1erscore.webp'],
+    tags: ['Quarkus', 'Angular', 'Flutter', 'Redis Streams', 'WebSocket', 'Microservices'],
+  },
+  {
+    title: 'Plateforme sécurisée de transfert de fichiers interentreprises',
+    placeholder: 'Transfert de fichiers critiques avec chiffrement PGP de bout en bout et envoi SFTP',
+    description:
+      `Plateforme web sécurisée automatisant les transferts de fichiers critiques vers des serveurs SFTP.
+       Le chiffrement de bout en bout basé sur PGP est réalisé côté client, chaque utilisateur disposant de sa propre paire de clés.
+       La gestion des clés asymétriques garantit la confidentialité, l’intégrité des échanges et la conformité au RGPD.`,
+    category: ProjectCategory.WEB_APPLICATION,
+    role: 'Développeur full stack',
+    company: 'Ivoire Cartes Systèmes',
+    featured: true,
+    start_date: new Date('2025-03-01'),
+    end_date: new Date('2025-08-31'),
     link: '',
-    screenshots: ['/assets/projects/contract/screen-2.png'],    
-    tags: ['⛔'],
+    screenshots: [
+      '/assets/projects/file-transfer/screen-1.webp',
+      '/assets/projects/file-transfer/screen-2.webp'
+    ],
+    tags: ['Node.js', 'PostgreSQL', 'OpenPGP.js', 'SFTP', 'Angular', 'Web Worker'],
   },
   {
     title: 'REX Hotel - Gestion de réservation',
-    placeholder: 'Modélisation et conception d’un système de gestion hôtelière haut de gamme',
-    description: 
-  `Développé pour le REX HOTEL, établissement 4 étoiles à Yamoussoukro, ce système permet la réservation en ligne avec calendrier de disponibilités, tarification dynamique et paiement sécurisé. 
-   Pour le personnel, un tableau de bord centralise les opérations : check-in/check-out, facturation et gestion des services proposés par l’hôtel (bar, restauration) directement depuis le site web.`,
+    placeholder: 'Système de réservation et de gestion pour un hôtel 4 étoiles',
+    description:
+      `Développé pour le REX HOTEL, établissement 4 étoiles à Yamoussoukro, ce système permet la réservation en ligne avec calendrier de disponibilités, tarification dynamique et paiement sécurisé.
+       Pour le personnel, un tableau de bord centralise les opérations : check-in/check-out, facturation et gestion des services de l’hôtel (bar, restauration).`,
     category: ProjectCategory.WEB_APPLICATION,
+    role: 'Développeur full stack',
+    company: 'REX Hotel',
     start_date: new Date('2025-05-01'),
     end_date: new Date('2025-06-28'),
     link: '',
-    screenshots: ['/assets/projects/rexhotel/screen-1.png'],
-    tags: ['Laravel', 'REST API', 'MySQL','Angular'],
+    screenshots: ['/assets/projects/rexhotel/screen-1.webp'],
+    tags: ['Laravel', 'Angular', 'MySQL', 'REST API'],
   },
   {
     title: 'AbidjanActu',
-    placeholder: 'Site d’actualités locales et de diffusion d’informations',
-    description: 
-    `AbidjanActu est un site d’actualités conçu pour diffuser efficacement l’information en Côte d’Ivoire. Développé avec Laravel et Tailwind CSS, il intègre un CMS complet pour la gestion des articles, des catégories et des commentaires, avec modération et optimisation SEO. Un espace administrateur permet également de gérer les publicités et d’analyser les performances via un tableau de bord analytique, offrant ainsi une solution robuste et professionnelle pour la publication et le suivi des contenus.`,
+    placeholder: 'Site d’actualités locales avec CMS, modération et tableau de bord analytique',
+    description:
+      `AbidjanActu est un site d’actualités conçu pour diffuser efficacement l’information en Côte d’Ivoire.
+       Il intègre un CMS complet pour la gestion des articles, des catégories et des commentaires, avec modération et optimisation SEO.
+       Un espace administrateur permet de gérer les publicités et de suivre les performances via un tableau de bord analytique.`,
     category: ProjectCategory.WEB_APPLICATION,
+    role: 'Développeur full stack',
+    company: 'AbidjanActu',
     start_date: new Date('2025-04-01'),
     end_date: new Date('2025-06-30'),
     link: 'https://www.abidjanactu.ci',
     screenshots: [
-      '/assets/projects/abidjan-actu/screen-1.png',
-      '/assets/projects/abidjan-actu/screen-2.png'
+      '/assets/projects/abidjan-actu/screen-1.webp',
+      '/assets/projects/abidjan-actu/screen-2.webp'
     ],
-    tags: ['Laravel', 'REST API','Tailwind CSS', 'MySQL', 'CMS', 'SEO', 'News Platform', 'Analytics'],
-  },
-  {
-    title: 'Solution web de gestion de contrats signés électroniquement',
-    placeholder: 'Consultation et gestion en ligne de contrats',
-    description:
-        `Cette solution permet aux utilisateurs des plateformes de signature de l'entreprise (en B2B & B2C) d’accéder facilement à leurs contrats signés électroniquement. 
-    Ce projet a renforcé la transparence et l’accessibilité des informations contractuelles pour des milliers d’abonnés.`,
-    category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2025-05-01'), // À ajuster selon ton CV
-    end_date: new Date('2025-07-01'),
-    link: '',
-    screenshots: ['/assets/projects/contract/screen-1.png'],    
-    tags: ['⛔'],
+    tags: ['Laravel', 'Tailwind CSS', 'MySQL', 'CMS', 'SEO'],
   },
   {
     title: 'Lifemag',
-    placeholder: 'Plateforme de distribution de magazines et d’actualités',
-    description: 
-      `Développée pour Meduim X, filiale de Voodoo Group, Lifemag est une plateforme web qui permet aux éditeurs de publier leurs magazines et aux lecteurs de les consulter en ligne. La solution intègre un système complet de gestion des rôles, la sécurisation des PDF et des images de couverture, ainsi qu’un back-office pour gérer l’ensemble des publications. Cette réalisation a renforcé mon expertise en gestion de contenus numériques et en sécurisation de documents.`,
+    placeholder: 'Plateforme de diffusion de magazines et de contenus numériques',
+    description:
+      `Développée pour Voodoo Group, Lifemag est une plateforme web de diffusion de contenus numériques : les éditeurs publient leurs magazines, les lecteurs les consultent en ligne.
+       Un back-office complet gère les publications, les utilisateurs, les rôles et les permissions, afin de sécuriser l’accès au contenu (PDF, couvertures) et de fluidifier la publication.`,
     category: ProjectCategory.WEB_APPLICATION,
+    role: 'Développeur full stack',
+    company: 'Voodoo Group',
     start_date: new Date('2024-12-01'),
-    end_date: new Date('2025-02-01'),
+    end_date: new Date('2025-02-28'),
     link: 'https://lifemag.ci',
     screenshots: [
-      '/assets/projects/lifemag/lifemag-screen-1.png',
-      '/assets/projects/lifemag/lifemag-screen-2.png',
+      '/assets/projects/lifemag/lifemag-screen-1.webp',
+      '/assets/projects/lifemag/lifemag-screen-2.webp',
     ],
-    tags: ['Laravel', 'Angular', 'MySQL', 'CMS', 'PDF Management','REST API'],
+    tags: ['Laravel', 'Angular', 'MySQL', 'REST API'],
   },
   {
-    title: 'MonBarra',
-    placeholder: "Application web facilitant la mise en relation entre chercheurs d'emploi et employeurs",
-    description: 
-      `MonBarra est une plateforme de recrutement que j’ai développée en tant que responsable du frontend, pour le compte d’un client. 
-       L’application permet aux chercheurs d’emploi de créer des profils détaillés et aux employeurs de publier leurs offres. 
-       Un moteur de recherche intelligent filtre les résultats selon les compétences, l’expérience et la localisation. 
-       Les utilisateurs bénéficient d’un système de messagerie intégré et les recruteurs disposent de tableaux de bord analytics. 
-       `,
+    title: 'Monbarra',
+    placeholder: 'Plateforme de recrutement et de matching candidats / recruteurs',
+    description:
+      `Monbarra est une plateforme de recrutement et de matching entre candidats et recruteurs.
+       J’ai conçu et développé les interfaces utilisateur à partir des maquettes UI/UX, dont les formulaires interactifs de collecte et de validation des données de CV, pour fiabiliser le processus de candidature de bout en bout.`,
     category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2024-09-01'),
-    end_date: new Date('2024-12-01'),
+    role: 'Responsable frontend & intégration',
+    company: 'Monbarra',
+    start_date: new Date('2024-10-01'),
+    end_date: new Date('2024-12-31'),
     screenshots: [
-      '/assets/projects/monbarra/screen-1.png',
-      '/assets/projects/monbarra/screen-2.png',
-      '/assets/projects/monbarra/screen-3.png',
+      '/assets/projects/monbarra/screen-1.webp',
+      '/assets/projects/monbarra/screen-2.webp',
+      '/assets/projects/monbarra/screen-3.webp',
     ],
     tags: ['Angular', 'Quarkus', 'MySQL', 'SSE'],
   },
-
-  {
-    title: 'Lalexandra',
-    placeholder: 'Boutique en ligne de cosmétiques avec gestion complète des ventes et produits',
-    description: 
-      `Lalexandra s'inscrivait dans un projet d'étude, où j'ai conçu et développé une boutique e-commerce spécialisée dans la vente de cosmétiques. 
-       Les clientes peuvent parcourir le catalogue, créer un compte, remplir leur panier et régler leurs achats. 
-       Un back-office complet permet la gestion des produits, des stocks et des commandes. 
-       Réalisé avec Java Servlet, JSP et MySQL, ce projet m’a permis de maîtriser les fondamentaux de Java Enterprise Edition et de démontrer ma capacité à concevoir des applications robustes, évolutives et professionnelles.`,
-    category: ProjectCategory.ECOMMERCE,
-    start_date: new Date('2024-02-01'),
-    end_date: new Date('2024-06-30'),
-    screenshots: [
-      '/assets/projects/lalexandra/screen-1.png',
-      '/assets/projects/lalexandra/screen-2.png',
-    ],
-    tags: ['Java Servlet', 'Tomcat', 'JSP', 'MySQL'],
-  },
-
-  {
-    title: 'KelenFila - Plateforme de vente aux enchères',
-    placeholder: 'Système complet d’enchères en ligne',
-    description:
-      `KelenFila est une plateforme d’enchères en ligne qui permet aux utilisateurs de vendre ou d’acheter des articles via un système de mises en temps réel. La solution intègre la gestion complète des utilisateurs, la publication d’articles avec photos multiples, le suivi et l’enchérissement en direct grâce aux WebSockets, ainsi qu’un système de paiement intégré. Ce projet m’a permis de combiner avec succès développement frontend et backend tout en maîtrisant la gestion en temps réel, offrant ainsi une expérience utilisateur interactive et fluide.`,
-    category: ProjectCategory.ECOMMERCE,
-    start_date: new Date('2023-02-01'),
-    end_date: new Date('2023-05-31'),
-    link: '',
-    screenshots: [
-      '/assets/projects/kelen-fila/screen-1.png',
-      '/assets/projects/kelen-fila/screen-2.png'
-    ],
-    tags: [ 'PHP', 'WebSockets', 'Javascript', 'Payment System'],
-  },
-  {
-    title: 'Plateforme de prestation de service de livraison',
-    placeholder: 'Plateforme web pour recevoir et gérer les demandes de livraison',
-    description:
-      `Projet client que j’ai conçu et développé de bout en bout. Cette plateforme permet aux utilisateurs de soumettre des demandes de livraison à l’entreprise, qui se charge ensuite de collecter et de distribuer leurs colis de manière sécurisée et efficace.`,
-    category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2023-05-01'),
-    end_date: new Date('2023-07-01'),
-    link: '',
-    screenshots: ['/assets/projects/lavirgul/screen-2.png'],
-    tags: ['Javascript', 'PHP', 'Geolocation', 'GPS', 'Push Notifications'],
-  },
-  {
-    title: '1erscore',
-    placeholder: 'Plateforme en cours de développement',
-    description:
-      `1erscore est un projet personnel sur lequel je travaille activement. 
-      C’est une initiative qui me tient particulièrement à cœur, car elle reflète à la fois ma vision et mon approche technique. 
-      Bien qu’encore en cours de développement, ce projet bénéficie d’une architecture soignée et d’un design pensé pour durer, 
-      avec pour objectif de proposer une expérience à forte valeur ajoutée dès son lancement.`,
-    category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2025-04-01'), // à ajuster selon le vrai début
-    link: '',
-    screenshots: [
-      '/assets/projects/1erscore/1erscore.png',
-    ],
-    tags: ['Quarkus', 'Node.Js','Flutter','Angular','Webscoket','Microservice'],
-  },
-  {
-    title: 'SYG.NTEL',
-    placeholder: 'Plateforme Web corporate avec espace d\'administration',
-    description:
-    `SYG.NTEL est un site web corporate avec espace d’administration, 
-    permettant la gestion des offres d’emploi (publication et candidature), 
-    des utilisateurs et des contenus multimédias. 
-    L’interface admin offre un contrôle simple et rapide pour maintenir 
-    le site et ses informations à jour.`,
-    category: ProjectCategory.WEB_APPLICATION,
-    start_date: new Date('2023-04-01'), // à ajuster selon le vrai début
-    end_date:new Date('2023-07-02'),
-    link: '',
-    screenshots: [
-      '/assets/projects/syg-ntel/screen-1.png',
-      '/assets/projects/syg-ntel/screen-2.png',
-      '/assets/projects/syg-ntel/screen-3.png',
-    ],
-    tags: ['PHP', 'Javascript','MySQL','Quill Text Editor'],
-  },
-  {
-    title: 'mesTchams',
-    placeholder: 'Application sociale et de rencontre',
-   description:
-    `Ce projet est un prototype d'application sociale et de rencontre innovante, 
-    offrant un système d’interaction progressif avec profils détaillés, 
-    phases de test avant match, discussions en groupe et vue unique pour les contenus. 
-    Elle se distingue par des effets personnalisables sur les messages, 
-    une recherche avancée et un fil d’actualité ciblé, 
-    favorisant des échanges authentiques et engageants.`,
-    category: ProjectCategory.MOBILE_APP,
-    start_date: new Date('2024-07-01'), // à ajuster selon le vrai début
-    end_date: new Date('2025-08-01'), // encore en cours
-    link: '',
-    screenshots: [
-      '/assets/projects/mes-tchams/screen-1.png',
-      '/assets/projects/mes-tchams/screen-2.png',
-    ],
-    tags: ['Flutter', 'Quarkus', 'WebSocket', 'MySQL'],
-  },
-
   {
     title: 'ZoCash',
     placeholder: 'Application mobile de gestion de livraisons pour livreurs',
     description:
-      'Application mobile destinée aux livreurs souhaitant utiliser nos services pour exercer leur activité. Elle offre un parcours d’inscription simplifié, la gestion de profil, le suivi en temps réel des livraisons via carte interactive, et la consultation de l’historique des courses et paiements. J’ai principalement assuré la conception complète de l’expérience utilisateur et des interfaces.',
+      `Application mobile destinée aux livreurs : inscription simplifiée, gestion de profil, suivi en temps réel des livraisons sur carte interactive, historique des courses et des paiements.
+       J’ai principalement assuré la conception de l’expérience utilisateur et des interfaces.`,
     category: ProjectCategory.MOBILE_APP,
-    start_date: new Date('2024-08-01'), // à ajuster si nécessaire
-    end_date: new Date('2024-09-15'),   // à ajuster si nécessaire
+    role: 'UI/UX designer & développeur mobile',
+    start_date: new Date('2024-08-01'),
+    end_date: new Date('2024-09-15'),
     link: '',
     screenshots: [
-      '/assets/projects/zoCash/screen-1.png',
-      '/assets/projects/zoCash/screen-2.png',
+      '/assets/projects/zoCash/screen-1.webp',
+      '/assets/projects/zoCash/screen-2.webp',
     ],
     tags: ['Figma', 'Flutter', 'UI/UX Design'],
   },
-
-
+  {
+    title: 'mesTchams',
+    placeholder: 'Prototype d’application sociale et de rencontre',
+    description:
+      `Prototype d’application sociale et de rencontre offrant un système d’interaction progressif : profils détaillés, phases de test avant match, discussions en groupe et contenus à vue unique.
+       Effets personnalisables sur les messages, recherche avancée et fil d’actualité ciblé favorisent des échanges authentiques.`,
+    category: ProjectCategory.MOBILE_APP,
+    role: 'Développeur mobile & backend',
+    company: 'Projet personnel',
+    start_date: new Date('2024-07-01'),
+    end_date: new Date('2025-08-01'),
+    link: '',
+    screenshots: [
+      '/assets/projects/mes-tchams/screen-1.webp',
+      '/assets/projects/mes-tchams/screen-2.webp',
+    ],
+    tags: ['Flutter', 'Quarkus', 'WebSocket', 'MySQL'],
+  },
+  {
+    title: 'eContract',
+    placeholder: 'Solution de gestion de contrats signés électroniquement',
+    description:
+      `eContract centralise l’accès aux contrats signés électroniquement pour les clients et partenaires des plateformes de signature de Cryptoneo (B2B et B2C).
+       La solution renforce la transparence des échanges et la conformité aux exigences réglementaires, avec des protocoles de vérification qui garantissent l’intégrité et la confidentialité des données.`,
+    category: ProjectCategory.WEB_APPLICATION,
+    role: 'Développeur full stack',
+    company: 'Cryptoneo',
+    start_date: new Date('2024-06-01'),
+    end_date: new Date('2024-08-31'),
+    link: '',
+    screenshots: ['/assets/projects/contract/screen-1.webp'],
+    tags: ['Quarkus', 'Angular'],
+  },
+  {
+    title: 'Authentification de signatures électroniques',
+    placeholder: 'Vérification de la validité des signatures électroniques de documents',
+    description:
+      `Développée pour une autorité de certification, cette interface facilite l’analyse des signatures électroniques présentes dans des documents.
+       Elle transforme les résultats techniques de vérification en informations claires, pour que les utilisateurs non techniques décident rapidement de la validité de leurs documents.`,
+    category: ProjectCategory.WEB_APPLICATION,
+    role: 'Développeur frontend',
+    company: 'Cryptoneo',
+    start_date: new Date('2024-05-01'),
+    end_date: new Date('2024-06-30'),
+    link: 'https://digidoc-auth.cryptoneoplatforms.com',
+    screenshots: ['/assets/projects/contract/screen-2.webp'],
+    tags: ['Angular'],
+  },
 ];
