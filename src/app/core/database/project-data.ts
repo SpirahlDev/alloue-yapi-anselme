@@ -4,13 +4,12 @@ import { IProject, ProjectCategory } from "../interfaces/IProject";
 export const PROJECTS_DATA: IProject[] = [
   {
     title: 'AVISQO',
-    placeholder: 'Plateforme SaaS de mesure de la satisfaction client et de collecte d’avis',
+    placeholder: 'Collecte d’avis par QR code et pilotage de la satisfaction pour les réseaux multi-sites',
     description:
-      `AVISQO est une plateforme SaaS de mesure de la satisfaction client et de collecte d’avis, destinée aux entreprises et réseaux multi-sites d’Afrique de l’Ouest francophone.
-       Les avis sont collectés via QR Codes, formulaires dynamiques et votes sécurisés, puis restitués dans des tableaux de bord analytiques en temps réel : Smart Score, note moyenne, NPS, CSAT, CES et FCR, avec leur évolution par jour, semaine, mois ou année.
-       Chaque réponse se consulte en détail, accompagnée d’un résumé généré par IA, et les coordonnées de rappel laissées par les clients sont centralisées pour pouvoir les recontacter.`,
+      `AVISQO aide les organisations à recueillir les retours de leurs clients directement sur le terrain, sans imposer la création d’un compte. Un QR code mène à un formulaire adapté au contexte : satisfaction, vote, sondage ou signalement. Les équipes suivent ensuite les réponses, les indicateurs et les alertes depuis un espace de pilotage conçu pour les organisations à plusieurs sites.
+       J’ai contribué à la conception et au développement d’une plateforme SaaS multi-tenant couvrant la création de formulaires, leur diffusion par QR code, l’analyse des réponses et la production de rapports. Le backend Node.js et PostgreSQL s’appuie sur Redis et BullMQ pour traiter en arrière-plan les exports, rapports, notifications et analyses assistées par IA. Je participe aussi à la gestion de l’infrastructure et au DevOps des projets ONIRIS, du déploiement à l’exploitation des services.`,
     category: ProjectCategory.WEB_APPLICATION,
-    role: 'Ingénieur logiciel',
+    role: 'Ingénieur logiciel & DevOps',
     company: 'ONIRIS',
     featured: true,
     start_date: new Date('2026-04-01'),
@@ -31,13 +30,13 @@ export const PROJECTS_DATA: IProject[] = [
   },
   {
     title: '1erscore',
-    placeholder: 'Plateforme de gestion de tournois sportifs avec suivi en temps réel',
+    placeholder: 'Une plateforme de tournois sportifs, du pilotage de la compétition au suivi des matchs',
     description:
-      `1erscore est une plateforme de gestion de tournois qui rend les compétitions sportives plus accessibles et professionnelles.
-       Les organisateurs disposent d’outils de gestion complets, les fans suivent les matchs en temps réel et les participants gagnent en visibilité.
-       Architecture microservices, avec des services temps réel basés sur WebSocket et Redis Streams.`,
+      `1erscore accompagne les organisateurs de tournois amateurs et semi-professionnels de la préparation à la compétition : inscriptions des équipes, calendrier, gestion des matchs et diffusion des résultats. Les fans peuvent consulter les rencontres, les scores et les classements, tandis que les équipes disposent de leurs propres espaces de gestion.
+       J’assure la direction technique du projet et contribue principalement au développement backend. J’ai conçu une architecture modulaire autour de Java 21 et Quarkus, avec PostgreSQL pour les données métier et Redis Streams pour la circulation des événements liés au temps réel. Je prends également en charge l’infrastructure et le DevOps : déploiement des services, gestion des serveurs et automatisation des opérations.
+       La plateforme s’appuie sur plusieurs interfaces web et mobile destinées aux organisateurs, aux équipes et au public.`,
     category: ProjectCategory.WEB_APPLICATION,
-    role: 'Développeur backend & architecte logiciel',
+    role: 'Responsable technique du projet & développeur backend',
     company: 'Projet personnel',
     featured: true,
     start_date: new Date('2025-06-01'),
@@ -46,14 +45,13 @@ export const PROJECTS_DATA: IProject[] = [
     tags: ['Quarkus', 'Angular', 'Flutter', 'Redis Streams', 'WebSocket', 'Microservices'],
   },
   {
-    title: 'Plateforme sécurisée de transfert de fichiers interentreprises',
-    placeholder: 'Transfert de fichiers critiques avec chiffrement PGP de bout en bout et envoi SFTP',
+    title: 'Secure File Transfert',
+    placeholder: 'Transfert interentreprises de fichiers avec chiffrement PGP et gestion des clés',
     description:
-      `Plateforme web sécurisée automatisant les transferts de fichiers critiques vers des serveurs SFTP.
-       Le chiffrement de bout en bout basé sur PGP est réalisé côté client, chaque utilisateur disposant de sa propre paire de clés.
-       La gestion des clés asymétriques garantit la confidentialité, l’intégrité des échanges et la conformité au RGPD.`,
+      `Ce projet vise à protéger les échanges de fichiers sensibles entre entreprises grâce au chiffrement PGP avant leur transfert vers des serveurs SFTP. Le chiffrement est effectué dans le navigateur avec la clé publique du destinataire.
+       J’ai développé le parcours frontend Angular et intégré OpenPGP.js dans un Web Worker pour chiffrer les fichiers sans bloquer l’interface. J’ai également conçu l’architecture backend de la plateforme, notamment autour de la gestion des paires de clés et de la configuration des serveurs de transfert depuis l’application. Le périmètre documenté comprend le frontend de chiffrement, sa première modélisation des données et son déploiement sous Nginx.`,
     category: ProjectCategory.WEB_APPLICATION,
-    role: 'Développeur full stack',
+    role: 'Développeur full stack & concepteur de l’architecture backend',
     company: 'Ivoire Cartes Systèmes',
     featured: true,
     start_date: new Date('2025-03-01'),
@@ -63,7 +61,7 @@ export const PROJECTS_DATA: IProject[] = [
       '/assets/projects/file-transfer/screen-1.webp',
       '/assets/projects/file-transfer/screen-2.webp'
     ],
-    tags: ['Node.js', 'PostgreSQL', 'OpenPGP.js', 'SFTP', 'Angular', 'Web Worker'],
+    tags: ['Angular', 'OpenPGP.js', 'Web Worker', 'Architecture backend', 'Gestion des clés', 'SFTP', 'Sécurité'],
   },
   {
     title: 'REX Hotel - Gestion de réservation',
@@ -134,23 +132,6 @@ export const PROJECTS_DATA: IProject[] = [
       '/assets/projects/monbarra/screen-3.webp',
     ],
     tags: ['Angular', 'Quarkus', 'MySQL', 'SSE'],
-  },
-  {
-    title: 'ZoCash',
-    placeholder: 'Application mobile de gestion de livraisons pour livreurs',
-    description:
-      `Application mobile destinée aux livreurs : inscription simplifiée, gestion de profil, suivi en temps réel des livraisons sur carte interactive, historique des courses et des paiements.
-       J’ai principalement assuré la conception de l’expérience utilisateur et des interfaces.`,
-    category: ProjectCategory.MOBILE_APP,
-    role: 'UI/UX designer & développeur mobile',
-    start_date: new Date('2024-08-01'),
-    end_date: new Date('2024-09-15'),
-    link: '',
-    screenshots: [
-      '/assets/projects/zoCash/screen-1.webp',
-      '/assets/projects/zoCash/screen-2.webp',
-    ],
-    tags: ['Figma', 'Flutter', 'UI/UX Design'],
   },
   {
     title: 'eContract',

@@ -45,7 +45,7 @@ Git, GitHub, Postman, Figma, Android Studio
 
 ## Projets mis en avant
 
-- **Plateforme securisee de transfert de fichiers interentreprises**  
+- **Secure File Transfert**  
   Chiffrement PGP cote client, transfert SFTP automatise, backend Node.js/Express.
 - **Lifemag**  
   Plateforme de diffusion de magazines (gestion des roles, securisation de contenus, back-office).

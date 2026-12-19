@@ -18,8 +18,8 @@ export const EXPERIENCES_DATA: IExperience[] = [
   {
     role: 'Développeur full stack',
     company: 'Ivoire Cartes Systèmes',
-    project: 'Plateforme de transfert de fichiers interentreprises',
-    projectTitle: 'Plateforme sécurisée de transfert de fichiers interentreprises',
+    project: 'Secure File Transfert, plateforme de transfert de fichiers interentreprises',
+    projectTitle: 'Secure File Transfert',
     location: 'Cocody 2 Plateaux Vallon, Abidjan',
     start_date: new Date('2025-03-01'),
     end_date: new Date('2025-08-31'),
