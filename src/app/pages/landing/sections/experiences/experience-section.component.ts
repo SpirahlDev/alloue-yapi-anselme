@@ -1,16 +1,24 @@
-import { Component, computed, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, input } from '@angular/core';
+import { ProjectModalService } from '../../../../core/services/project-modal.service';
 import { AnselmeAlloue } from '../../../../core/model/anselme-alloue';
 import { Experience } from '../../../../core/model/experience';
 import { SectionTitleComponent } from '../../../../shared/ui-kit/section-title/section-title.component';
 
 @Component({
   selector: 'app-experience-section',
-  imports: [SectionTitleComponent],
+  imports: [SectionTitleComponent, NgTemplateOutlet],
   templateUrl: './experience-section.component.html',
   styleUrl: './experience-section.component.css'
 })
 export class ExperienceSectionComponent {
   readonly cv = input<AnselmeAlloue>();
+
+  private readonly projectModal = inject(ProjectModalService);
+
+  openProject(title: string): void {
+    this.projectModal.open(title);
+  }
 
   readonly experiences = computed<Experience[]>(() =>
     [...(this.cv()?.experiences ?? [])].sort(

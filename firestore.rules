@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Événements de suivi : création seulement, aucune lecture publique.
+    match /events/{eventId} {
+      allow read, update, delete: if false;
+
+      allow create: if isValidEvent(request.resource.data);
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll(['type', 'source', 'sessionId', 'device', 'ts'])
+        && data.keys().hasOnly(['type', 'source', 'sessionId', 'device', 'ts', 'location', 'section'])
+        && data.type in ['visit', 'section_view', 'cv_download', 'contact_click']
+        && data.source is string && data.source.size() > 0 && data.source.size() <= 40
+        && data.sessionId is string && data.sessionId.size() == 36
+        && data.device in ['mobile', 'desktop']
+        && data.ts == request.time
+        && (!('location' in data) || (data.location is string && data.location.size() <= 20))
+        && (!('section' in data) || (data.section is string && data.section.size() <= 30))
+        && (data.type != 'section_view' || 'section' in data);
+    }
+  }
+}

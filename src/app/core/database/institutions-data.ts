@@ -16,7 +16,6 @@ export const ESATIC: IInstitution = {
   name: 'ESATIC',
   fullName: 'École Supérieure Africaine des Technologies de l’Information et de la Communication',
   location: 'Treichville, Abidjan',
-  image: '/images/esatic.webp',
   programs: programsOf('ESATIC'),
 };
 

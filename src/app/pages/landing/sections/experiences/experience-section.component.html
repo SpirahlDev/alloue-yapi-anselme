@@ -6,46 +6,66 @@
     </p>
 </div>
 
-<ol class="grid gap-5">
+<ol class="journal">
     @for (experience of experiences(); track experience.company + experience.start_date; let i = $index) {
-        <li class="card experience-card" [style.animation-delay.ms]="i * 100">
-            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h3 class="h3">
-                    {{ experience.role }}
-                    <span class="font-normal text-ink-muted">· {{ experience.company }}</span>
-                </h3>
-                <span [class]="experience.isCurrent ? 'chip-date self-start' : 'chip-tech mono-date self-start'">{{ getDateRange(experience) }}</span>
+        <li class="journal-item" [style.animation-delay.ms]="i * 100">
+            <div class="journal-meta">
+                @if (experience.isCurrent) {
+                    <span class="chip-date">{{ getDateRange(experience) }}</span>
+                } @else {
+                    <span class="journal-date">{{ getDateRange(experience) }}</span>
+                }
+                @if (experience.location || experience.type) {
+                    <span class="journal-place">
+                        {{ experience.location }}@if (experience.location && experience.type) {, }{{ experience.type }}
+                    </span>
+                }
             </div>
 
-            @if (projectParts(experience); as project) {
-                @if (project.name) {
-                    <p class="project-name mt-4">{{ project.name }}</p>
+            <div class="journal-content">
+                <h3 class="h3">
+                    {{ experience.role }}
+                    <span class="journal-company">{{ experience.company }}</span>
+                </h3>
+
+                @if (projectParts(experience); as project) {
+                    <ng-template #projectLine>
+                        @if (project.name) {
+                            <span class="text-ink">{{ project.name }}</span>
+                            <span aria-hidden="true"> - </span>
+                        }
+                        {{ project.sub }}
+                    </ng-template>
+
+                    <p class="journal-project">
+                        @if (experience.projectTitle; as projectTitle) {
+                            <button type="button" class="journal-project-link" (click)="openProject(projectTitle)"
+                                    [attr.aria-label]="'Voir la fiche du projet ' + projectTitle">
+                                <ng-container *ngTemplateOutlet="projectLine"></ng-container>
+                            </button>
+                        } @else {
+                            <ng-container *ngTemplateOutlet="projectLine"></ng-container>
+                        }
+                    </p>
                 }
-                <p class="project-sub" [class.mt-4]="!project.name">{{ project.sub }}</p>
-            }
 
-            @if (experience.location || experience.type) {
-                <p class="meta mt-1">
-                    {{ experience.location }}@if (experience.location && experience.type) { · }{{ experience.type }}
-                </p>
-            }
+                <ul class="missions">
+                    @for (mission of experience.missions; track $index) {
+                        <li>{{ mission }}</li>
+                    }
+                </ul>
 
-            <ul class="missions mt-4 text-ink-muted">
-                @for (mission of experience.missions; track $index) {
-                    <li>{{ mission }}</li>
+                @if (experience.tags?.length || experience.link) {
+                    <div class="journal-tags">
+                        @for (tag of experience.tags; track tag) {
+                            <span class="chip-tech">{{ tag }}</span>
+                        }
+                        @if (experience.link) {
+                            <a [href]="experience.link" target="_blank" rel="noopener" class="journal-link">Voir l'application <span aria-hidden="true">↗</span></a>
+                        }
+                    </div>
                 }
-            </ul>
-
-            @if (experience.tags?.length || experience.link) {
-                <div class="flex flex-wrap items-center gap-2 mt-5">
-                    @for (tag of experience.tags; track tag) {
-                        <span class="chip-tech">{{ tag }}</span>
-                    }
-                    @if (experience.link) {
-                        <a [href]="experience.link" target="_blank" rel="noopener" class="text-link underline underline-offset-4 ml-1">Voir l'application <span aria-hidden="true">↗</span></a>
-                    }
-                </div>
-            }
+            </div>
         </li>
     }
 </ol>

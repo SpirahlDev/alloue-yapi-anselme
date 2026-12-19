@@ -1,3 +1,4 @@
+import { TrackClickDirective } from '../../directives/track-click.directive';
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ import { PersonalDataService } from '../../../core/services/personal-data.servic
 
 @Component({
   selector: 'app-nav-bar',
-  imports: [RouterLink, CommonModule, NavLinkItemComponent],
+  imports: [TrackClickDirective, RouterLink, CommonModule, NavLinkItemComponent],
   templateUrl: './nav-bar.component.html',
   styleUrl: './nav-bar.component.css'
 })

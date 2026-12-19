@@ -1,3 +1,4 @@
+import { TrackClickDirective } from '../../../../shared/directives/track-click.directive';
 import { Component, input } from '@angular/core';
 import { AnselmeAlloue } from '../../../../core/model/anselme-alloue';
 import { BaseService } from '../../../../core/services/base.service';
@@ -5,7 +6,7 @@ import { SectionTitleComponent } from "../../../../shared/ui-kit/section-title/s
 
 @Component({
   selector: 'app-contact-section',
-  imports: [SectionTitleComponent],
+  imports: [TrackClickDirective, SectionTitleComponent],
   templateUrl: './contact-section.component.html',
   styleUrl: './contact-section.component.css'
 })

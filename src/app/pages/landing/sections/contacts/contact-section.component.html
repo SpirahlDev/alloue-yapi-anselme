@@ -7,27 +7,27 @@
             Écrivez-moi, je réponds en général sous 24 heures.
         </p>
         <div class="mt-8 flex flex-wrap gap-3 sm:gap-4">
-            <a [href]="'mailto:' + owner.email" class="btn-primary">M'écrire un e-mail <span aria-hidden="true">↗</span></a>
-            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary">Télécharger mon CV <span aria-hidden="true">↓</span></a>
+            <a [href]="'mailto:' + owner.email" class="btn-primary" appTrackClick="contact_click" trackLocation="email">M'écrire un e-mail <span aria-hidden="true">↗</span></a>
+            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary" appTrackClick="cv_download" trackLocation="contact">Télécharger mon CV <span aria-hidden="true">↓</span></a>
         </div>
     </div>
 
     <ul class="contact-list">
         <li>
             <span class="contact-label">E-mail</span>
-            <a [href]="'mailto:' + owner.email">{{ owner.email }}</a>
+            <a [href]="'mailto:' + owner.email" appTrackClick="contact_click" trackLocation="email">{{ owner.email }}</a>
         </li>
         <li>
             <span class="contact-label">Téléphone</span>
-            <a [href]="owner.phoneHref">{{ owner.phone }}</a>
+            <a [href]="owner.phoneHref" appTrackClick="contact_click" trackLocation="phone">{{ owner.phone }}</a>
         </li>
         <li>
             <span class="contact-label">LinkedIn</span>
-            <a [href]="owner.socialLinks.linkedin" target="_blank" rel="noopener">alloue-yapi-anselme</a>
+            <a [href]="owner.socialLinks.linkedin" target="_blank" rel="noopener" appTrackClick="contact_click" trackLocation="linkedin">alloue-yapi-anselme</a>
         </li>
         <li>
             <span class="contact-label">GitHub</span>
-            <a [href]="owner.socialLinks.github" target="_blank" rel="noopener">SpirahlDev</a>
+            <a [href]="owner.socialLinks.github" target="_blank" rel="noopener" appTrackClick="contact_click" trackLocation="github">SpirahlDev</a>
         </li>
     </ul>
 </div>

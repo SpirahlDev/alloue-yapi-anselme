@@ -39,26 +39,28 @@
 }
 
 .info-head {
-  display: flex;
-  justify-content: space-between;
+  margin: 0;
   padding-bottom: var(--space-3);
-  margin-bottom: var(--space-4);
   border-bottom: 1px solid var(--border);
 }
 
-.info-grid {
+.info-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
 }
 
 @media (min-width: 480px) {
-  .info-grid {
-    grid-template-columns: 1fr 1fr;
+  .info-row {
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--space-4);
   }
 }
 
-.info-card dt {
+.info-row dt {
+  padding-top: 3px;
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 14px;
@@ -68,33 +70,13 @@
   color: var(--ink-muted);
 }
 
-.info-card dd {
-  margin: var(--space-1) 0 0;
+.info-row dd {
+  margin: 0;
   font-size: 15px;
   line-height: 22px;
   font-weight: 500;
   color: var(--ink);
 }
 
-.quote {
-  display: flex;
-  gap: var(--space-4);
-  margin: 0;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
-  background: var(--surface-quote);
-  color: var(--quote-ink);
-  font-size: 15px;
-  line-height: 22px;
-  font-weight: 600;
-}
 
-.quote p {
-  margin: 0;
-}
 
-.quote-mark {
-  font-size: 32px;
-  line-height: 24px;
-  font-weight: 700;
-}

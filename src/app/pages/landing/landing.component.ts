@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { TrackClickDirective } from '../../shared/directives/track-click.directive';
+import { AfterViewInit, Component } from '@angular/core';
+import { TrackingService } from '../../core/tracking/tracking.service';
 import { NavBarComponent } from "../../shared/components/nav-bar/nav-bar.component";
 import { RealisationSectionComponent } from "./sections/projects/projects-section.component";
 import { ContactSectionComponent } from "./sections/contacts/contact-section.component";
@@ -16,7 +18,7 @@ import { EducationSectionComponent } from "./sections/education/education-sectio
 
 @Component({
   selector: 'app-landing',
-  imports: [
+  imports: [TrackClickDirective, 
     NavBarComponent,
     FooterComponent,
     TagPillComponent,
@@ -31,13 +33,19 @@ import { EducationSectionComponent } from "./sections/education/education-sectio
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })
-export class LandingComponent {
+export class LandingComponent implements AfterViewInit {
   owner: AnselmeAlloue;
+  readonly currentExperience;
   readonly esatic = ESATIC;
   readonly universiteCoteDAzur = UNIVERSITE_COTE_D_AZUR;
 
-  constructor(public personalDataService: PersonalDataService, public baseService: BaseService) {
+  constructor(public personalDataService: PersonalDataService, public baseService: BaseService, private tracking: TrackingService) {
     this.owner = this.personalDataService.me;
+    this.currentExperience = this.personalDataService.experiences.find(experience => experience.isCurrent);
+  }
+
+  ngAfterViewInit(): void {
+    this.tracking.observeSections(['accueil', 'propos', 'expriences', 'projets', 'stack-technique', 'formation', 'contact']);
   }
 
   getAge() {

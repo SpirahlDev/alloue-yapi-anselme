@@ -39,7 +39,7 @@
     <!-- Description du projet -->
     <div class="px-4 sm:px-5 pt-4 sm:pt-5 flex-grow">
         @if (project.company || project.role) {
-            <p class="mono-caps text-ink-muted mb-2">{{project.company}}@if (project.company && project.role) { · }{{project.role}}</p>
+            <p class="mb-3"><span class="byline-role">{{project.role}}</span>@if (project.company) {<span class="byline-company">{{project.company}}</span>}</p>
         }
         <div class="flex items-start justify-between mb-2">
             <h4 class="font-semibold text-ink group-hover:underline underline-offset-4">

@@ -15,5 +15,6 @@ export interface IProject{
     end_date?: Date, // Date de fin du projet (optionnel)
     link?:string, // Lien vers le projet (optionnel)
     screenshots?:string[], // Array d'URLs des captures d'écran (optionnel)
+    screenshotCaptions?:string[], // Légende de chaque capture, dans le même ordre (optionnel)
     tags?:string[] // Tags pour technologies, catégories, etc. (optionnel)
 }

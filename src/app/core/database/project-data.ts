@@ -7,14 +7,26 @@ export const PROJECTS_DATA: IProject[] = [
     placeholder: 'Plateforme SaaS de mesure de la satisfaction client et de collecte d’avis',
     description:
       `AVISQO est une plateforme SaaS de mesure de la satisfaction client et de collecte d’avis, destinée aux entreprises et réseaux multi-sites d’Afrique de l’Ouest francophone.
-       Les avis sont collectés via QR Codes, formulaires dynamiques et votes sécurisés, puis restitués dans des tableaux de bord analytiques en temps réel pour suivre et améliorer l’expérience client.`,
+       Les avis sont collectés via QR Codes, formulaires dynamiques et votes sécurisés, puis restitués dans des tableaux de bord analytiques en temps réel : Smart Score, note moyenne, NPS, CSAT, CES et FCR, avec leur évolution par jour, semaine, mois ou année.
+       Chaque réponse se consulte en détail, accompagnée d’un résumé généré par IA, et les coordonnées de rappel laissées par les clients sont centralisées pour pouvoir les recontacter.`,
     category: ProjectCategory.WEB_APPLICATION,
     role: 'Ingénieur logiciel',
     company: 'ONIRIS',
     featured: true,
     start_date: new Date('2026-04-01'),
     link: '',
-    screenshots: [],
+    screenshots: [
+      '/assets/projects/avisqo/avisqo-tableau-de-bord.webp',
+      '/assets/projects/avisqo/avisqo-performance.webp',
+      '/assets/projects/avisqo/avisqo-detail-reponse.webp',
+      '/assets/projects/avisqo/avisqo-reponses-recentes.webp',
+    ],
+    screenshotCaptions: [
+      'Tableau de bord : Smart Score, note moyenne, NPS, CSAT et indicateurs d’engagement',
+      'Performance globale : évolution d’un indicateur par jour, semaine, mois ou année',
+      'Détail d’une réponse : résumé généré par IA et réponses question par question',
+      'Réponses récentes : note, NPS, canal, durée et statut de chaque réponse',
+    ],
     tags: ['Node.js', 'PostgreSQL', 'Redis', 'BullMQ', 'React', 'OpenRouter'],
   },
   {
@@ -139,24 +151,6 @@ export const PROJECTS_DATA: IProject[] = [
       '/assets/projects/zoCash/screen-2.webp',
     ],
     tags: ['Figma', 'Flutter', 'UI/UX Design'],
-  },
-  {
-    title: 'mesTchams',
-    placeholder: 'Prototype d’application sociale et de rencontre',
-    description:
-      `Prototype d’application sociale et de rencontre offrant un système d’interaction progressif : profils détaillés, phases de test avant match, discussions en groupe et contenus à vue unique.
-       Effets personnalisables sur les messages, recherche avancée et fil d’actualité ciblé favorisent des échanges authentiques.`,
-    category: ProjectCategory.MOBILE_APP,
-    role: 'Développeur mobile & backend',
-    company: 'Projet personnel',
-    start_date: new Date('2024-07-01'),
-    end_date: new Date('2025-08-01'),
-    link: '',
-    screenshots: [
-      '/assets/projects/mes-tchams/screen-1.webp',
-      '/assets/projects/mes-tchams/screen-2.webp',
-    ],
-    tags: ['Flutter', 'Quarkus', 'WebSocket', 'MySQL'],
   },
   {
     title: 'eContract',

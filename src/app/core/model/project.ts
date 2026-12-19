@@ -12,11 +12,13 @@ export class Project implements IProject{
     declare end_date?: Date | undefined;
     declare link?: string | undefined;
     declare screenshots?: string[] | undefined;
+    declare screenshotCaptions?: string[] | undefined;
     declare tags?: string[] | undefined;
     
     constructor(projectRawData:IProject){
         Object.assign(this,projectRawData);
     }
+
     
     
 }

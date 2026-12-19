@@ -9,6 +9,7 @@ export interface IExperience {
     role: string, // Intitulé du poste
     company: string, // Entreprise ou client
     project?: string, // Produit ou projet principal
+    projectTitle?: string, // Titre du projet de la section Projets qui détaille celui-ci
     location?: string, // Ville / quartier
     type?: ExperienceType, // Type de contrat
     start_date: Date,

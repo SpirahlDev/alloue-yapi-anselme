@@ -14,7 +14,7 @@ export class AnselmeAlloue extends Person {
   protected override experienceRawData: IExperience[] = EXPERIENCES_DATA;
 
   readonly fullName = 'Yapi Anselme Emmanuel Alloué';
-  readonly title = 'Ingénieur Logiciel';
+  readonly title = 'Ingénieur logiciel';
   readonly tagline = 'Je conçois des solutions logicielles qui transforment des besoins complexes en expériences utilisateur claires, accessibles et performantes.';
   readonly email = 'anselmealloue@gmail.com';
   readonly cvPath = '/assets/cv/CV-ALLOUE_YAPI-INGENIEUR-LOGICIEL-11_2026.pdf';
@@ -22,8 +22,8 @@ export class AnselmeAlloue extends Person {
   education: IEducation[] = EDUCATION_DATA;
 
   languages = [
-    { name: 'Français', level: 'Courant' },
-    { name: 'Anglais', level: 'Intermédiaire (B1)' },
+    { name: 'Français', level: 'courant' },
+    { name: 'Anglais', level: 'intermédiaire, B1' },
   ];
 
   socialLinks={
