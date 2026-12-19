@@ -12,7 +12,8 @@
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
         @for (project of featuredProjects; track project.title; let i = $index) {
             <article class="featured-card group" [style.animation-delay]="(i * 100) + 'ms'">
-                <button type="button" class="featured-media" (click)="openProjectModal(project)" [attr.aria-label]="'Voir les détails de ' + project.title">
+                <span class="card-tab card-tab-inside" aria-hidden="true">{{ '0' + (i + 1) }}</span>
+                <div class="featured-media">
                     @if (project.screenshots?.[0]; as cover) {
                         <img [src]="getUri(cover)" [alt]="''" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500">
                     } @else {
@@ -23,14 +24,22 @@
                             }
                         </div>
                     }
-                </button>
+                    @if (project.link) {
+                        <a [href]="project.link" target="_blank" rel="noopener" class="card-external"
+                           [attr.aria-label]="'Voir le projet ' + project.title + ' (nouvel onglet)'">
+                            <span class="arrow arrow-ne" aria-hidden="true">↗</span>
+                        </a>
+                    }
+                </div>
 
-                <div class="p-5 flex flex-col gap-3 flex-grow">
+                <div class="p-4 flex flex-col gap-2 flex-grow">
                     <div>
                         <p>
                             <span class="byline-role">{{project.role}}</span>@if (project.company) {<span class="byline-company">{{project.company}}</span>}
                         </p>
-                        <h4 class="h3 mt-1">{{project.title}}</h4>
+                        <h4 class="h3 mt-1">
+                            <button type="button" class="card-link" (click)="openProjectModal(project)">{{project.title}}</button>
+                        </h4>
                         @if (getProjectDateRange(project); as range) {
                             <p class="text-sm text-ink-muted mt-1 first-letter:uppercase">{{range}}</p>
                         }
@@ -39,20 +48,15 @@
                     <p class="text-ink-muted">{{project.placeholder}}</p>
 
                     <ul class="flex flex-wrap gap-2 mt-auto">
-                        @for (tech of (project.tags ?? []).slice(0, 4); track tech) {
+                        @for (tech of (project.tags ?? []).slice(0, 3); track tech) {
                             <li class="chip-tech">{{tech}}</li>
                         }
-                        @if ((project.tags?.length ?? 0) > 4) {
-                            <li class="chip-tech">+{{(project.tags?.length ?? 0) - 4}}</li>
+                        @if ((project.tags?.length ?? 0) > 3) {
+                            <li class="chip-tech">+{{(project.tags?.length ?? 0) - 3}}</li>
                         }
                     </ul>
 
-                    <div class="flex flex-wrap gap-2 pt-3 border-t border-border">
-                        <button type="button" class="btn-secondary btn-sm" (click)="openProjectModal(project)">Détails</button>
-                        @if (project.link) {
-                            <a [href]="project.link" target="_blank" rel="noopener" class="btn-primary btn-sm">Voir le projet <span aria-hidden="true">↗</span></a>
-                        }
-                    </div>
+
                 </div>
             </article>
         }
@@ -61,15 +65,17 @@
     <!-- Autres projets -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-14 mb-5">
         <h3 class="mono-caps text-ink-muted">Autres projets</h3>
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
-            @for (category of projectCategories; track category) {
-                <button type="button" class="filter-pill" [class.active]="selectedCategory === category"
-                        [attr.aria-pressed]="selectedCategory === category"
-                        (click)="selectedCategory = category">
-                    {{category}} <span class="opacity-60">({{countForCategory(category)}})</span>
-                </button>
-            }
-        </div>
+        @if (projectCategories.length > 2) {
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+                @for (category of projectCategories; track category) {
+                    <button type="button" class="filter-pill" [class.active]="selectedCategory === category"
+                            [attr.aria-pressed]="selectedCategory === category"
+                            (click)="selectedCategory = category">
+                        {{category}} <span class="opacity-60">({{countForCategory(category)}})</span>
+                    </button>
+                }
+            </div>
+        }
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
@@ -87,158 +93,7 @@
 
 <!-- Fiche détaillée d'un projet -->
 @if (selectedProjectForModal; as project) {
-    <div class="project-overlay" role="dialog" aria-modal="true" [attr.aria-label]="project.title"
-         (click)="closeProjectModal()" [@fadeInOut]>
-        <div class="project-sheet" [class.project-sheet-wide]="hasScreenshots(project)"
-             (click)="$event.stopPropagation()" [@slideInOut]>
-
-            <header class="sheet-header">
-                <div class="sheet-heading">
-                    <h2 class="sheet-title">{{project.title}}</h2>
-                    <span class="chip-tech sheet-chip">{{getProjectCategory(project)}}</span>
-                    @if (getProjectDateRange(project); as range) {
-                        <span [class]="project.end_date ? 'chip-tech sheet-chip' : 'chip-date'">{{range}}</span>
-                    }
-                </div>
-                <div class="sheet-controls">
-                    <div class="sheet-pager">
-                        <button type="button" class="sheet-step" (click)="navigateProject(-1)" aria-label="Projet précédent">←</button>
-                        <span class="sheet-count" aria-live="polite">{{selectedPosition + 1}} / {{orderedProjects.length}}</span>
-                        <button type="button" class="sheet-step" (click)="navigateProject(1)" aria-label="Projet suivant">→</button>
-                    </div>
-                    <button type="button" aria-label="Fermer" (click)="closeProjectModal()" class="close-button sheet-close">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                    </button>
-                </div>
-            </header>
-
-            <div class="sheet-body">
-                <div class="sheet-grid" [class.has-gallery]="hasScreenshots(project)">
-
-                    <div class="sheet-info">
-                        @if (project.company || project.role) {
-                            <p class="sheet-context"><span class="sheet-role">{{project.role}}</span>@if (project.company) {<span class="sheet-company">{{project.company}}</span>}</p>
-                        }
-
-                        <section>
-                            <h3 class="sheet-label">À propos du projet</h3>
-                            <p class="sheet-text">{{project.description}}</p>
-                        </section>
-
-                        @if (getProjectTechnologies(project); as techs) {
-                            <section>
-                                <h3 class="sheet-label">Technologies</h3>
-                                @if (isStackDetailsAllowed(techs)) {
-                                    <ul class="flex flex-wrap gap-2">
-                                        @for (tech of techs; track tech) {
-                                            <li class="chip-tech">{{tech}}</li>
-                                        }
-                                    </ul>
-                                } @else {
-                                    <p class="sheet-confidential" title="Les technologies de ce projet sont confidentielles">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                        </svg>
-                                        Stack technique confidentielle
-                                    </p>
-                                }
-                            </section>
-                        }
-
-                        @if (project.link) {
-                            <div>
-                                <a [href]="project.link" target="_blank" rel="noopener" class="btn-primary btn-sm">Voir le projet <span aria-hidden="true">↗</span></a>
-                            </div>
-                        }
-                    </div>
-
-                    @if (project.screenshots; as shots) {
-                        @if (shots.length > 0) {
-                            <div class="sheet-gallery">
-                                <div class="gallery-desktop">
-                                    <button type="button" class="gallery-main-button" (click)="openLightbox(activeScreenshot)"
-                                            aria-label="Agrandir la capture">
-                                        <img [src]="getUri(shots[activeScreenshot])"
-                                             [alt]="captionFor(project, activeScreenshot) || ('Capture d\'écran de ' + project.title)"
-                                             class="gallery-main">
-                                    </button>
-                                    @if (captionFor(project, activeScreenshot); as caption) {
-                                        <p class="gallery-caption">{{caption}}</p>
-                                    }
-                                    @if (shots.length > 1) {
-                                        <ul class="gallery-thumbs">
-                                            @for (shot of shots; track shot; let i = $index) {
-                                                <li>
-                                                    <button type="button" class="gallery-thumb" [class.active]="i === activeScreenshot"
-                                                            [attr.aria-label]="'Voir la capture ' + (i + 1) + ' sur ' + shots.length"
-                                                            [attr.aria-current]="i === activeScreenshot ? 'true' : null"
-                                                            (click)="activeScreenshot = i">
-                                                        <img [src]="getUri(shot)" alt="">
-                                                    </button>
-                                                </li>
-                                            }
-                                        </ul>
-                                    }
-                                </div>
-
-                                <ul class="gallery-strip">
-                                    @for (shot of shots; track shot; let i = $index) {
-                                        <li>
-                                            <button type="button" class="gallery-main-button" (click)="openLightbox(i)" aria-label="Agrandir la capture">
-                                                <img [src]="getUri(shot)"
-                                                     [alt]="captionFor(project, i) || ('Capture d\'écran ' + (i + 1) + ' de ' + project.title)"
-                                                     class="gallery-main" loading="lazy">
-                                            </button>
-                                            @if (captionFor(project, i); as caption) {
-                                                <p class="gallery-caption">{{caption}}</p>
-                                            }
-                                        </li>
-                                    }
-                                </ul>
-                            </div>
-                        }
-                    }
-                </div>
-            </div>
-
-            <footer class="sheet-footer">
-                <button type="button" class="sheet-nav" (click)="navigateProject(-1)" aria-label="Projet précédent">
-                    <span aria-hidden="true">←</span> Précédent
-                </button>
-                <span class="sheet-count" aria-live="polite">{{selectedPosition + 1}} / {{orderedProjects.length}}</span>
-                <button type="button" class="sheet-nav" (click)="navigateProject(1)" aria-label="Projet suivant">
-                    Suivant <span aria-hidden="true">→</span>
-                </button>
-            </footer>
-        </div>
-    </div>
-
-    @if (lightboxOpen && project.screenshots; as shots) {
-        <div class="lightbox" role="dialog" aria-modal="true" aria-label="Capture agrandie" (click)="closeLightbox()">
-            <button type="button" class="lightbox-close" aria-label="Fermer la capture" (click)="closeLightbox()">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            <figure class="lightbox-figure" (click)="$event.stopPropagation()">
-                <img [src]="getUri(shots[activeScreenshot])"
-                     [alt]="captionFor(project, activeScreenshot) || ('Capture d\'écran de ' + project.title)">
-                @if (captionFor(project, activeScreenshot); as caption) {
-                    <figcaption>{{caption}}</figcaption>
-                }
-            </figure>
-            @if (shots.length > 1) {
-                <div class="lightbox-nav" (click)="$event.stopPropagation()">
-                    <button type="button" class="lightbox-step" (click)="stepScreenshot(-1)" aria-label="Capture précédente">←</button>
-                    <span class="lightbox-count">{{activeScreenshot + 1}} / {{shots.length}}</span>
-                    <button type="button" class="lightbox-step" (click)="stepScreenshot(1)" aria-label="Capture suivante">→</button>
-                </div>
-            }
-        </div>
-    }
+    <app-project-sheet [current]="project" [projects]="sheetProjects"
+                       (closed)="closeProjectModal()" (projectChange)="openProjectModal($event)">
+    </app-project-sheet>
 }
