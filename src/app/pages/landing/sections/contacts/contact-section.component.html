@@ -7,8 +7,8 @@
             Écrivez-moi, je réponds en général sous 24 heures.
         </p>
         <div class="mt-8 flex flex-wrap gap-3 sm:gap-4">
-            <a [href]="'mailto:' + owner.email" class="btn-primary" appTrackClick="contact_click" trackLocation="email">M'écrire un e-mail <span aria-hidden="true">↗</span></a>
-            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary" appTrackClick="cv_download" trackLocation="contact">Télécharger mon CV <span aria-hidden="true">↓</span></a>
+            <a [href]="'mailto:' + owner.email" class="btn-primary" appTrackClick="contact_click" trackLocation="email">M'écrire un e-mail <span class="arrow arrow-ne" aria-hidden="true">↗</span></a>
+            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary" appTrackClick="cv_download" trackLocation="contact">Télécharger mon CV <span class="arrow arrow-down" aria-hidden="true">↓</span></a>
         </div>
     </div>
 

@@ -35,13 +35,8 @@
 }
 
 .info-card {
-  padding: var(--space-5);
-}
-
-.info-head {
-  margin: 0;
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-radius: 0;
 }
 
 .info-row {
@@ -49,7 +44,7 @@
   grid-template-columns: 1fr;
   gap: var(--space-1);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border-strong);
 }
 
 @media (min-width: 480px) {

@@ -16,8 +16,8 @@
             <p class="lead mt-6 max-w-xl text-ink-muted">{{owner.tagline}}</p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-                <a href="#contact" (click)="scrollTo($event, 'contact')" class="btn-primary">Me contacter <span aria-hidden="true">↗</span></a>
-                <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary" appTrackClick="cv_download" trackLocation="hero">Télécharger mon CV <span aria-hidden="true">↓</span></a>
+                <a href="#contact" (click)="scrollTo($event, 'contact')" class="btn-primary">Me contacter <span class="arrow arrow-ne" aria-hidden="true">↗</span></a>
+                <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary" appTrackClick="cv_download" trackLocation="hero">Télécharger mon CV <span class="arrow arrow-down" aria-hidden="true">↓</span></a>
 
                 <div class="flex items-center gap-1 sm:ml-2">
                     <a [href]="owner.socialLinks.github" target="_blank" rel="noopener" aria-label="GitHub" class="social-link" appTrackClick="contact_click" trackLocation="github">
@@ -66,8 +66,8 @@
                     </div>
 
                     <div class="self-start">
-                        <div class="info-card card">
-                            <p class="info-head mono-caps">Fiche de profil</p>
+                        <div class="info-card card card-sheet">
+                            <span class="card-tab">Fiche de profil</span>
                             <dl class="info-rows">
                                 <div class="info-row"><dt>Localisation</dt><dd>{{owner.localisation}}</dd></div>
                                 <div class="info-row"><dt>Âge</dt><dd>{{getAge()}} ans</dd></div>
@@ -87,7 +87,7 @@
                                     </dd>
                                 </div>
                             </dl>
-                            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary btn-sm w-full mt-5" appTrackClick="cv_download" trackLocation="profil">Télécharger mon CV <span aria-hidden="true">↓</span></a>
+                            <a [href]="getUri(owner.cvPath)" target="_blank" rel="noopener" class="btn-secondary btn-sm w-full mt-5" appTrackClick="cv_download" trackLocation="profil">Télécharger mon CV <span class="arrow arrow-down" aria-hidden="true">↓</span></a>
                         </div>
                     </div>
                 </div>

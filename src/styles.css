@@ -119,9 +119,10 @@ body {
     text-transform: uppercase;
 }
 
-/* Boutons */
+/* Boutons : touche qu'on enfonce (principal), remplissage qui balaie (secondaire), flèches qui filent */
 .btn-primary,
 .btn-secondary {
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -134,27 +135,57 @@ body {
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
 .btn-primary {
     background: var(--lime);
     color: var(--on-lime);
-}
-
-.btn-primary:hover {
-    transform: translateY(-1px);
+    transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
 }
 
 .btn-secondary {
-    background: transparent;
+    background-color: transparent;
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
     color: var(--ink);
     border-color: var(--border-strong);
+    transition: background-size 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.08s;
 }
 
-.btn-secondary:hover {
+@media (hover: hover) {
+    .btn-primary:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 3px 3px 0 0 var(--ink);
+    }
+
+    .btn-secondary:hover {
+        background-size: 100% 100%;
+        border-color: var(--ink);
+        color: var(--canvas);
+    }
+}
+
+.btn-primary:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+.btn-secondary:focus-visible {
+    background-size: 100% 100%;
     border-color: var(--ink);
-    transform: translateY(-1px);
+    color: var(--canvas);
+}
+
+.btn-primary:active {
+    transform: translate(0, 0);
+    box-shadow: 0 0 0 0 var(--ink);
+    transition-duration: 0.08s;
+}
+
+.btn-secondary:active {
+    transform: scale(0.98);
 }
 
 .btn-sm {
@@ -163,17 +194,77 @@ body {
     font-size: 15px;
 }
 
+/* Sur fond sombre : l'aplat et le remplissage passent en clair */
 .on-inverse {
     color: var(--ink-inverse);
 }
 
 .on-inverse .btn-secondary {
+    background-image: linear-gradient(var(--ink-inverse), var(--ink-inverse));
     color: var(--ink-inverse);
     border-color: var(--ink-inverse-muted);
 }
 
-.on-inverse .btn-secondary:hover {
-    border-color: var(--lime);
+.on-inverse .btn-primary:hover,
+.on-inverse .btn-primary:focus-visible {
+    box-shadow: 3px 3px 0 0 var(--ink-inverse);
+}
+
+.on-inverse .btn-secondary:hover,
+.on-inverse .btn-secondary:focus-visible {
+    border-color: var(--ink-inverse);
+    color: var(--surface-inverse);
+}
+
+/* Flèches : elles filent au survol d'un lien ou d'un bouton, et se redessinent de l'autre côté */
+.arrow {
+    display: inline-block;
+}
+
+:is(a, button):is(:hover, :focus-visible) .arrow-ne {
+    animation: arrow-ne 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:is(a, button):is(:hover, :focus-visible) .arrow-down {
+    animation: arrow-down 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:is(a, button):is(:hover, :focus-visible) .arrow-up {
+    animation: arrow-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.arrow-left,
+.arrow-right {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:is(a, button):is(:hover, :focus-visible) .arrow-left {
+    transform: translateX(-4px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .arrow-right {
+    transform: translateX(4px);
+}
+
+@keyframes arrow-ne {
+    0% { transform: translate(0, 0); opacity: 1; }
+    45% { transform: translate(9px, -9px); opacity: 0; }
+    46% { transform: translate(-9px, 9px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes arrow-down {
+    0% { transform: translateY(0); opacity: 1; }
+    45% { transform: translateY(9px); opacity: 0; }
+    46% { transform: translateY(-9px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes arrow-up {
+    0% { transform: translateY(0); opacity: 1; }
+    45% { transform: translateY(-9px); opacity: 0; }
+    46% { transform: translateY(9px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
 }
 
 /* Cartes */
@@ -182,6 +273,54 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: var(--space-5);
+}
+
+/* Fiche technique : onglet citron, repères d'angle, décalage plein au survol */
+.card-sheet {
+    position: relative;
+    border-radius: var(--radius-md);
+}
+
+.card-sheet::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    --mark: var(--border-strong);
+    --mark-length: 10px;
+    --mark-width: 1.5px;
+    background:
+        linear-gradient(var(--mark), var(--mark)) top left / var(--mark-length) var(--mark-width) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) top left / var(--mark-width) var(--mark-length) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) top right / var(--mark-length) var(--mark-width) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) top right / var(--mark-width) var(--mark-length) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) bottom left / var(--mark-length) var(--mark-width) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) bottom left / var(--mark-width) var(--mark-length) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) bottom right / var(--mark-length) var(--mark-width) no-repeat,
+        linear-gradient(var(--mark), var(--mark)) bottom right / var(--mark-width) var(--mark-length) no-repeat;
+}
+
+.card-tab {
+    position: absolute;
+    top: -13px;
+    left: var(--space-4);
+    z-index: 1;
+    padding: 4px var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--lime);
+    color: var(--on-lime);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.card-tab-inside {
+    top: var(--space-3);
+    left: var(--space-3);
 }
 
 /* Pastilles */
